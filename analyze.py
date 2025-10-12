@@ -5,11 +5,12 @@ import json
 import sys
 from typing import List
 
+from scenedetect import open_video, SceneManager, detect, AdaptiveDetector
+from scenedetect.detectors import ContentDetector
+
 
 def get_video_duration(video_path: str) -> float:
-    """
-    Obtiene la duración total de un video usando ffprobe.
-    """
+
     command = [
         "ffprobe",
         "-v", "error",
@@ -29,67 +30,49 @@ def get_video_duration(video_path: str) -> float:
         sys.exit(1)
 
 
-def get_shot_durations(video_path: str) -> List[float]:
+def get_shot_durations(video_path: str, threshold: int) -> List[float]:
     """
-    Analiza un video para detectar los cortes de escena y devuelve una lista
-    con la duración de cada plano en segundos.
+    Analiza un video para detectar los cortes de escena usando PySceneDetect.
+    Devuelve una lista con la duración de cada plano en segundos.
+
+    :param video_path: Ruta al archivo de video.
+    :param threshold: Umbral de sensibilidad para ContentDetector (0-255).
+                      El valor por defecto es ~27-30. Un valor más alto es MENOS sensible.
     """
-    print(f"Analizando '{video_path}' para detectar cortes de escena. Esto puede tardar un momento...")
+    print(f"Analizando '{video_path}' con PySceneDetect (umbral: {threshold})...")
 
-    # 1. Obtener la duración total del video. Es necesaria para calcular la duración del último plano.
-    total_duration = get_video_duration(video_path)
-    print(f"Duración total del video: {total_duration:.2f} segundos.")
+    # 1. Abrir el video y crear un gestor de escenas
+    video = open_video(video_path)
+    scene_manager = SceneManager()
 
-    # 2. Comando de FFmpeg para detectar cambios de escena.
-    # - "scdet=threshold=30": Filtro de detección de cambio de escena con un umbral del 30%.
-    # - "showinfo": Muestra información detallada sobre cada frame, incluyendo el timestamp.
-    # - "-f null -": No genera un archivo de salida, solo imprime la información en la consola.
-    command = [
-        "ffmpeg",
-        "-i", video_path,
-        "-vf", "scdet=threshold=30,showinfo",
-        "-f", "null",
-        "-"
-    ]
+    # 2. Añadir el algoritmo de detección
+    # Usamos ContentDetector, que es el más común para cortes bruscos.
+    scene_manager.add_detector(AdaptiveDetector(adaptive_threshold=threshold))
 
-    try:
-        # El filtro showinfo imprime su salida a stderr, por lo que capturamos stderr.
-        result = subprocess.run(command, capture_output=True, text=True)
-    except FileNotFoundError:
-        print("Error: ffmpeg no se encuentra. Asegúrate de que FFmpeg esté instalado y en el PATH del sistema.",
-              file=sys.stderr)
-        sys.exit(1)
+    # 3. Ejecutar la detección de escenas
+    # Esto procesa el video frame a frame.
+    scene_manager.detect_scenes(video)
 
-    # 3. Extraer los timestamps de los cortes usando expresiones regulares.
-    # Buscamos las líneas que contienen 'pts_time:' en la salida de stderr.
-    timestamps_str = re.findall(r"pts_time:(\d+\.?\d*)", result.stderr)
+    # 4. Obtener la lista de escenas detectadas
+    # Cada 'scene' es una tupla con (FrameTimecode_inicio, FrameTimecode_fin)
+    scene_list = scene_manager.get_scene_list()
 
-    # Convertir los timestamps a floats y asegurarse de que el primer plano empieza en 0.0.
-    shot_start_times = [0.0] + [float(ts) for ts in timestamps_str]
-
-    if not shot_start_times:
+    if not scene_list:
         print("Advertencia: No se detectaron cortes de escena. El video podría tener un solo plano.", file=sys.stderr)
-        return [total_duration]
+        # Si no hay cortes, devolvemos la duración total del video.
+        end_time = video.duration.get_seconds()
+        return [end_time]
 
-    print(f"Se detectaron {len(shot_start_times) - 1} cortes, resultando en {len(shot_start_times)} planos.")
+    print(f"Se detectaron {len(scene_list)} planos.")
 
-    # 4. Calcular la duración de cada plano.
-    durations = []
-    for i in range(len(shot_start_times) - 1):
-        duration = shot_start_times[i + 1] - shot_start_times[i]
-        durations.append(duration)
+    # 5. Calcular la duración de cada plano en segundos
+    durations = [scene[1].get_seconds() - scene[0].get_seconds() for scene in scene_list]
 
-    # Añadir la duración del último plano (desde el último corte hasta el final del video).
-    last_shot_duration = total_duration - shot_start_times[-1]
-    durations.append(last_shot_duration)
-
-    return durations
+    print(scene_list)
+    return [round(d, 4) for d in durations]
 
 
 def main():
-    """
-    Función principal para parsear argumentos y ejecutar el análisis.
-    """
     parser = argparse.ArgumentParser(
         description="Analiza un video para extraer su ritmo de edición (duración de planos)."
     )
@@ -98,20 +81,22 @@ def main():
         required=True,
         help="Ruta al archivo de video a analizar."
     )
-    # Dejamos esto preparado para el futuro, pero por ahora solo imprimimos a la consola.
-    # parser.add_argument(
-    #     "--output",
-    #     default="output.json",
-    #     help="Ruta al archivo JSON de salida."
-    # )
+    parser.add_argument(
+        "--threshold",
+        type=int,
+        default=3,  # El default recomendado para ContentDetector es 27
+        help="Umbral de sensibilidad para detectar cortes (0-255). Un valor más alto es MENOS sensible. Default: 27"
+    )
     args = parser.parse_args()
 
-    # Obtener los data points (las duraciones de los planos)
-    shot_durations = get_shot_durations(args.video)
+    # ¡Toda la lógica de subprocess y regex desaparece!
+    shot_durations = get_shot_durations(args.video, args.threshold)
 
-    # Preparar el output final (por ahora, solo el ritmo)
     output_data = {
         "video_path": args.video,
+        "parameters": {
+            "pyscenedetect_threshold": args.threshold
+        },
         "analysis_dimensions": {
             "rhythm": {
                 "unit": "seconds",
@@ -120,8 +105,6 @@ def main():
         }
     }
 
-    # Imprimir el resultado en formato JSON a la consola.
-    # 'indent=2' lo hace legible para los humanos.
     print("\n--- RESULTADO DEL ANÁLISIS ---")
     print(json.dumps(output_data, indent=2))
     print("--------------------------")
