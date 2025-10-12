@@ -22,7 +22,7 @@ Este proyecto es un motor de análisis en Python que convierte archivos de video
     *   **Contraste:** Desviación estándar de los niveles de gris.
     *   **Estilo Geométrico:** Uso de la Transformada de Hough para detectar la prevalencia de líneas rectas vs. formas orgánicas.
 
-*   ✍️ **Análisis Narrativo (NLP):** Procesa archivos de subtítulos (`.srt` o `.vtt`) para extraer:
+*   ✍️ **Análisis Narrativo (NLP):** Procesa archivos de subtítulos (`.srt`) para extraer:
     *   **Sentimiento:** Asigna una puntuación emocional (positiva, negativa, neutra) a cada línea de diálogo usando NLTK/VADER.
     *   **Semántica:** Genera embeddings vectoriales para cada frase usando `sentence-transformers`, permitiendo la búsqueda por significado y el clustering temático.
 
@@ -45,7 +45,7 @@ Aquí se explica cómo configurar y ejecutar el proyecto localmente.
     *   **macOS (usando Homebrew):** `brew install ffmpeg`
     *   **Linux (usando apt):** `sudo apt update && sudo apt install ffmpeg`
 
-### Instalación
+### Instalación y Configuración
 
 1.  **Clona el repositorio:**
     ```sh
@@ -55,24 +55,34 @@ Aquí se explica cómo configurar y ejecutar el proyecto localmente.
 
 2.  **Crea y activa el entorno virtual con `uv`:**
     ```sh
-    # Crea el entorno en una carpeta .venv
+    # Crea el entorno virtual en una carpeta .venv
     uv venv
 
     # Activa el entorno
     source .venv/bin/activate
     ```
 
-3.  **Instala las dependencias de Python:**
-    *Crea un archivo `requirements.txt` con las librerías que vayas necesitando. Para empezar:*
-    ```txt
-    # requirements.txt
-    ffmpeg-python
-    opencv-python
-    ```
-    *Luego, instálalas con `uv`:*
+3.  **Instala las dependencias:**
+    Este proyecto utiliza `uv` y un archivo `pyproject.toml` para gestionar sus dependencias, siguiendo las prácticas modernas de empaquetado en Python.
+    
+    Una vez que el entorno virtual está activado, sincroniza las dependencias con el siguiente comando:
     ```sh
-    uv pip install -r requirements.txt
+    uv sync
     ```
+    Esto leerá el archivo `pyproject.toml` y `uv.lock`, e instalará todas las librerías necesarias de forma muy rápida y precisa.
+
+### Añadiendo Nuevas Dependencias (para Desarrollo)
+
+Si necesitas añadir una nueva librería al proyecto durante el desarrollo, no la instales directamente con `pip`. En su lugar, usa el comando `add` de `uv`:
+
+```sh
+# Ejemplo para añadir una nueva librería
+uv add [nombre-del-paquete]
+
+# Por ejemplo, para añadir sentence-transformers:
+uv add sentence-transformers
+```
+Este comando añadirá la librería a tu entorno virtual y actualizará automáticamente el archivo `pyproject.toml`. No olvides hacer commit de los cambios en `pyproject.toml` y `uv.lock` para que los demás puedan sincronizar el proyecto.
 
 ## Uso
 
@@ -81,7 +91,6 @@ El script principal se ejecuta desde la línea de comandos. El objetivo es que a
 ```sh
 python analyze.py --video /ruta/a/tu/video.mp4 --subtitles /ruta/a/tus/subs.srt --output /ruta/de/salida/data.json
 ```
-
 Esto procesará el video y los subtítulos, y guardará un archivo `data.json` en la ubicación especificada con todas las características extraídas.
 
 ## Hoja de Ruta del Proyecto
@@ -96,11 +105,11 @@ Esto procesará el video y los subtítulos, y guardará un archivo `data.json` e
 
 Este proyecto se basa en una combinación de ideas del arte, la ciencia de datos y la teoría matemática:
 
-*   **Cultural Analytics:** El marco general para analizar patrones culturales a gran escala, liderado por el trabajo de **Lev Manovich**.
+*   **Cultural Analytics:** El marco general para analizar patrones culturales a gran escala, liderado por el trabajo de **Lev Manovich** ([manovich.net](https://manovich.net/index.php/projects/cultural-analytics)).
 
 *   **Cinemetrics (Ritmo):** La cuantificación del ritmo de edición, inspirada en el trabajo pionero de Yuri Tsivian en [cinemetrics.uchicago.edu](http://cinemetrics.uchicago.edu/).
 
-*   **Cinemetrics (Visualización Estética):** La visualización de datos fílmicos como una forma de arte abstracto, inspirada en el influyente proyecto "Cinemetrics" de **Frederic Brodbeck** ([cinemetrics.fredericbrodbeck.de](http://cinemetrics.fredericbrodbeck.de/old.html)).
+*   **Cinemetrics (Visualización Estética):** La visualización de datos fílmicos como una forma de arte abstracto, inspirada en el influyente proyecto "Cinemetrics" de **Frederic Brodbeck** ([cinemetrics.fredericbrodbeck.de](https://cinemetrics.site/#/info)).
 
 *   **Teoría del Caos:** El concepto de "atractores extraños" como una forma de visualizar la "firma" única de un sistema dinámico (en nuestro caso, el estilo de un film).
 
