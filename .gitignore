@@ -1,2 +1,5 @@
 /.idea
 *.mp4
+*.parquet
+*.pyc
+*.jpg
