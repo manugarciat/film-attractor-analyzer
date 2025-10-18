@@ -12,8 +12,8 @@ def main():
                         help="Ruta del archivo Parquet de salida (ej. data/processed/mi_video.parquet).")
     parser.add_argument("--threshold", type=int, default=3,
                         help="Umbral de sensibilidad para PySceneDetect (0-255). Default: 3")
-    parser.add_argument("--frame-step", type=int, default=10,
-                        help="Intervalo de muestreo de frames para análisis visual. Default: 10")
+    parser.add_argument("--frame-step", type=int, default=15,
+                        help="Intervalo de muestreo de frames para análisis visual. Default: 15")
     args = parser.parse_args()
 
     # --- 1. Análisis de Ritmo ---
