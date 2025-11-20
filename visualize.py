@@ -86,7 +86,7 @@ def main():
 
     for column in columns_to_visualize:
         if column in film_df.columns:
-            output_file = os.path.join(args.output_dir, f"{base_filename}_{column}_distribution.png")
+            output_file = os.path.join(args.output_dir, f"{column}_distribution_{base_filename}.png")
             plot_distribution(film_df, column, output_file)
         else:
             print(f"Advertencia: La columna '{column}' no se encontró en el archivo Parquet. Saltando.")
