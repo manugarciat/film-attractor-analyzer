@@ -9,77 +9,96 @@ def calculate_circular_mean(angles_deg: List[float]) -> float:
     """
     Calcula el promedio circular de una lista de ángulos en grados.
     """
-    if not angles_deg:
-        return 0.0
-    # Convertir grados a radianes para las funciones trigonométricas
+    if not angles_deg: return 0.0
     angles_rad = np.deg2rad(angles_deg)
-
-    # Promediar los componentes x e y de los vectores unitarios
     mean_cos = np.mean(np.cos(angles_rad))
     mean_sin = np.mean(np.sin(angles_rad))
-
-    # Calcular el ángulo promedio usando atan2
     mean_angle_rad = np.arctan2(mean_sin, mean_cos)
-
-    # Convertir de vuelta a grados y asegurar que esté en el rango 0-360
-    mean_angle_deg = np.rad2deg(mean_angle_rad)
-    return (mean_angle_deg + 360) % 360
+    return (np.rad2deg(mean_angle_rad) + 360) % 360
 
 
-def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
+def analyze_shot_features(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
     """
-    Analiza métricas de color (brillo, contraste, entropía y hue promedio) para cada plano.
+    Analiza Color, Textura y Estructura.
     """
     results = []
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
-        print(f"Error: No se pudo abrir el video en {video_path}", file=sys.stderr)
+        print(f"Error: No se pudo abrir {video_path}", file=sys.stderr)
         return [{} for _ in shots]
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 24
 
-    print(f"Iniciando análisis de color y textura para {len(shots)} planos (muestreando cada {frame_step} frames)...")
+    # Pre-calculamos la diagonal una sola vez para normalizar
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    diagonal = np.sqrt(width ** 2 + height ** 2)
+
+    print(f"Iniciando análisis completo. Frame step: {frame_step}")
 
     for i, (start_time, end_time) in enumerate(shots):
-        shot_brightness, shot_contrast, shot_entropy, shot_hues = [], [], [], []
+        # Listas para guardar los valores de LOS FRAMES MUESTREADOS
+        vals_brightness = []
+        vals_contrast = []
+        vals_entropy = []  # Textura (Ruido)
+        vals_edge_density = []  # Complejidad Visual (Cantidad de bordes)
+        vals_straightness = []  # Estructura (Líneas rectas)
+        vals_hue_means = []
 
-        start_frame = int(start_time * fps) + 1 #sumo 1 por las dudas que tome el plano anterior
-        end_frame = int(end_time * fps) - 1 # lo mismo
+        start_frame = int(start_time * fps) + 1
+        end_frame = int(end_time * fps) - 1
 
         for frame_num in range(start_frame, end_frame, frame_step):
             cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
             ret, frame = cap.read()
-            if not ret:
-                continue
+            if not ret: continue
 
-            # --- ANÁLISIS DE HUE ---
-            # 1. Convertir a espacio de color HSV
-            hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
-            hue_channel = hsv_frame[:, :, 0]
-
-            # OpenCV usa un rango de 0-179 para hue. Lo escalamos a 0-359.
-            hue_channel_360 = hue_channel.astype(np.float32) * 2
-            # Almacenamos todos los valores de hue de los píxeles del frame
-            shot_hues.extend(hue_channel_360.flatten())
-
-            # --- ANÁLISIS DE ESCALA DE GRISES ---
+            # --- 1. PROCESAMIENTO BÁSICO (Grayscale) ---
             gray_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            shot_brightness.append(np.mean(gray_frame))
-            shot_contrast.append(np.std(gray_frame))
-            shot_entropy.append(shannon_entropy(gray_frame))
 
-        # Calcular el promedio de las métricas para el plano completo
+            # Color metrics
+            vals_brightness.append(np.mean(gray_frame))
+            vals_contrast.append(np.std(gray_frame))
+
+            # Entropía
+            vals_entropy.append(shannon_entropy(gray_frame))
+
+            # Hue (Circular mean del frame actual)
+            hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+            hue = hsv[:, :, 0].astype(np.float32) * 2
+            vals_hue_means.append(calculate_circular_mean(hue.flatten()))
+
+            # --- 2. PROCESAMIENTO ESTRUCTURAL ---
+
+            # Canny Edge Detection
+            edges = cv2.Canny(gray_frame, 50, 150)
+            current_edge_density = np.count_nonzero(edges) / edges.size
+            vals_edge_density.append(current_edge_density)
+
+            # Hough Lines (Solo si hay bordes suficientes para analizar)
+            current_straightness = 0.0
+            if current_edge_density > 0.01:  # Pequeña optimización
+                lines = cv2.HoughLinesP(edges, 1, np.pi / 180, threshold=50, minLineLength=50, maxLineGap=10)
+                if lines is not None:
+                    straight_len = 0
+                    for line in lines:
+                        x1, y1, x2, y2 = line[0]
+                        straight_len += np.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+                    current_straightness = straight_len / diagonal
+
+            vals_straightness.append(current_straightness)
+
+        # Promedios finales del plano (promediamos solo lo muestreado)
         shot_metrics = {
-            'avg_brightness': round(np.mean(shot_brightness), 4) if shot_brightness else 0.0,
-            'avg_contrast': round(np.mean(shot_contrast), 4) if shot_contrast else 0.0,
-            'avg_entropy': round(np.mean(shot_entropy), 4) if shot_entropy else 0.0,
-            # Calculamos el promedio circular de TODOS los hues del plano
-            'avg_hue': round(calculate_circular_mean(shot_hues), 4) if shot_hues else 0.0,
+            'avg_brightness': round(np.mean(vals_brightness), 4) if vals_brightness else 0,
+            'avg_contrast': round(np.mean(vals_contrast), 4) if vals_contrast else 0,
+            'avg_entropy': round(np.mean(vals_entropy), 4) if vals_entropy else 0,
+            'avg_hue': round(calculate_circular_mean(vals_hue_means), 4) if vals_hue_means else 0,
+            'edge_density': round(np.mean(vals_edge_density), 4) if vals_edge_density else 0,
+            'straightness': round(np.mean(vals_straightness), 4) if vals_straightness else 0
         }
         results.append(shot_metrics)
-
         print(f"  -> Plano {i + 1}/{len(shots)} procesado.", end='\r')
 
     cap.release()
-    print("\nAnálisis de color y textura completado.")
     return results
