@@ -78,6 +78,11 @@ def main():
         'avg_contrast',
         'avg_entropy',
         'avg_hue',
+        'avg_L',
+        'avg_a',
+        'avg_b',
+        'avg_entropy_lab',
+        'color_dynamic_range',
         'face_size_ratio'
     ]
 
