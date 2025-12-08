@@ -19,7 +19,7 @@ def calculate_circular_mean(angles_deg: List[float]) -> float:
 
 def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
     """
-    Analiza Color, Textura y Estructura.
+    Analiza Color y Textura.
     """
     results = []
     cap = cv2.VideoCapture(video_path)
@@ -29,10 +29,7 @@ def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], f
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 24
 
-    # Pre-calculamos la diagonal una sola vez para normalizar
-    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    diagonal = np.sqrt(width ** 2 + height ** 2)
+
 
     print(f"Iniciando análisis completo. Frame step: {frame_step}")
 
@@ -41,8 +38,7 @@ def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], f
         vals_brightness = []
         vals_contrast = []
         vals_entropy = []  # Textura (Ruido)
-        vals_edge_density = []  # Complejidad Visual (Cantidad de bordes)
-        vals_straightness = []  # Estructura (Líneas rectas)
+
         vals_hue_means = []
 
         start_frame = int(start_time * fps) + 1
@@ -68,34 +64,12 @@ def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], f
             hue = hsv[:, :, 0].astype(np.float32) * 2
             vals_hue_means.extend(hue.flatten())
 
-            # --- 2. PROCESAMIENTO ESTRUCTURAL ---
 
-            # Canny Edge Detection
-            edges = cv2.Canny(gray_frame, 50, 150)
-            current_edge_density = np.count_nonzero(edges) / edges.size
-            vals_edge_density.append(current_edge_density)
-
-            # Hough Lines (Solo si hay bordes suficientes para analizar)
-            current_straightness = 0.0
-            if current_edge_density > 0.01:  # Pequeña optimización
-                lines = cv2.HoughLinesP(edges, 1, np.pi / 180, threshold=50, minLineLength=50, maxLineGap=10)
-                if lines is not None:
-                    straight_len = 0
-                    for line in lines:
-                        x1, y1, x2, y2 = line[0]
-                        straight_len += np.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-                    current_straightness = straight_len / diagonal
-
-            vals_straightness.append(current_straightness)
-
-        # Promedios finales del plano (promediamos solo lo muestreado)
         shot_metrics = {
             'avg_brightness': round(np.mean(vals_brightness), 4) if vals_brightness else 0,
             'avg_contrast': round(np.mean(vals_contrast), 4) if vals_contrast else 0,
             'avg_entropy': round(np.mean(vals_entropy), 4) if vals_entropy else 0,
             'avg_hue': round(calculate_circular_mean(vals_hue_means), 4) if vals_hue_means else 0,
-            'edge_density': round(np.mean(vals_edge_density), 4) if vals_edge_density else 0,
-            'straightness': round(np.mean(vals_straightness), 4) if vals_straightness else 0
         }
         results.append(shot_metrics)
         print(f"  -> Plano {i + 1}/{len(shots)} procesado.", end='\r')

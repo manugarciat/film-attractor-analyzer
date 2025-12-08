@@ -1,7 +1,7 @@
 import argparse
 import os
 import sys
-from detectors import rhythm_detector, color_detector, keyframe_detector, motion_detector, shot_size_detector
+from detectors import rhythm_detector, color_detector, keyframe_detector, motion_detector, shot_size_detector, structure_detector
 from film import Film
 
 # --- Definición de Rutas Estándar ---
@@ -69,6 +69,10 @@ def main():
     # 2. Color
     color_metrics = color_detector.analyze_color_for_shots(video_path, shots, args.frame_step)
     for i, data in enumerate(color_metrics): shots_data[i].update(data)
+
+    # 2.5 Estructura
+    structure_metrics = structure_detector.analyze_structure_for_shots(video_path, shots, args.frame_step)
+    for i, data in enumerate(structure_metrics): shots_data[i].update(data)
 
     # 3. Movimiento
     motion_metrics = motion_detector.analyze_motion_for_shots(video_path, shots, args.frame_step)
