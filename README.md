@@ -2,104 +2,106 @@
 
 > Un conjunto de herramientas en Python para extraer los "atractores extraños" del estilo cinematográfico a través del análisis del ritmo, color, movimiento y narrativa de una película.
 
+![Status](https://img.shields.io/badge/Status-Active_Development-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.11+-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 ## Acerca del Proyecto
 
-**`film-attractor-analyzer`** es el motor de análisis backend para un proyecto de visualización de datos en el campo de la **Cultural Analytics**. Su propósito es deconstruir un archivo de video en un conjunto de datos cuantitativos, aplicando técnicas de visión por computador y procesamiento de lenguaje natural para extraer la "huella digital" o el "ADN" de una obra cinematográfica.
+**`film-attractor-analyzer`** es el motor de análisis backend para un proyecto de visualización de datos en el campo de la **Cultural Analytics**. Su propósito es deconstruir un archivo de video en un conjunto de datos cuantitativos, aplicando técnicas de visión por computador y procesamiento de señales para extraer la "huella digital" o el "ADN" de una obra cinematográfica.
 
 Inspirado en la **Teoría del Caos** y el **Teorema de Takens**, este script analiza múltiples dimensiones de una película para generar una serie de "tokens" a lo largo del tiempo.
 
-El resultado final es un archivo `data.json` estructurado, diseñado para ser consumido por un frontend (`film-attractor-visualizer`) que visualiza estos datos como una "escultura" 3D del estilo de la película: su **atractor**.
+El sistema procesa el video plano por plano y genera un archivo **Parquet** (`.parquet`) altamente optimizado, diseñado para ser consumido por herramientas de ciencia de datos (Polars, Pandas) o frontends de visualización.
 
 ## Características Principales
 
-Este proyecto es un motor de análisis en Python que convierte archivos de video en datos estructurados para su posterior visualización y estudio.
+Este motor convierte archivos de video en datos estructurados multidimensionales:
 
-*   📈 **Análisis de Ritmo:** Utiliza `FFmpeg` para realizar una detección de cambios de escena precisa, generando una serie de tiempo de la duración de cada plano.
+### 1. 📈 Análisis de Ritmo
+Utiliza `PySceneDetect` para realizar una detección de cortes precisa, generando una línea de tiempo exacta de la estructura de montaje de la película.
 
-*   🎨 **Análisis Visual (OpenCV):** Cuantifica las propiedades visuales de cada frame o plano para medir:
-    *   **Movimiento:** Flujo óptico promedio para medir la "energía" de la escena.
-    *   **Complejidad Visual:** Entropía de la imagen para medir el nivel de detalle.
-    *   **Contraste:** Desviación estándar de los niveles de gris.
-    *   **Estilo Geométrico:** Uso de la Transformada de Hough para detectar la prevalencia de líneas rectas vs. formas orgánicas.
+### 2. 🎨 Topología de Color (CIELAB)
+A diferencia de los histogramas tradicionales, este proyecto utiliza el espacio de color **CIELAB** para un análisis topológico perceptualmente uniforme:
+*   **L (Luminosidad):** Analiza la estructura de iluminación ("chiaroscuro") de la película.
+*   **a (Eje Verde-Rojo) & b (Eje Azul-Amarillo):** Captura la cromática pura independientemente de la iluminación, permitiendo detectar ciclos de color complejos y atmósferas.
+*   **Entropía Perceptual:** Mide la complejidad visual basada en la luminosidad real percibida por el ojo humano.
+*   **Rango Dinámico de Color:** Cuantifica la varianza cromática interna de cada plano.
 
-*   ✍️ **Análisis Narrativo (NLP):** Procesa archivos de subtítulos (`.srt`) para extraer:
-    *   **Sentimiento:** Asigna una puntuación emocional (positiva, negativa, neutra) a cada línea de diálogo usando NLTK/VADER.
-    *   **Semántica:** Genera embeddings vectoriales para cada frase usando `sentence-transformers`, permitiendo la búsqueda por significado y el clustering temático.
-
-## Cómo Funciona: El Pipeline de Análisis
-
-1.  **Entrada:** El script recibe un archivo de video y (opcionalmente) un archivo de subtítulos.
-2.  **Análisis:** Ejecuta secuencialmente los módulos de análisis (ritmo, visual, narrativo) para generar series de tiempo para cada característica.
-3.  **Salida:** Consolida todas las series de tiempo en un único archivo `data.json`, que contiene toda la "huella digital" de la película, lista para ser visualizada.
+### 3. 👁️ Análisis Visual y Movimiento
+*   **Movimiento Promedio:** Flujo óptico para medir la "energía cinética" de cada plano.
+*   **Tamaño de Plano (Shot Size):** (Experimental) Detección de rostros para estimar si un plano es un primer plano, plano medio o plano general.
+*   **Estructura (Hough):** (En desarrollo) Detección de prevalencia de líneas rectas vs. orgánicas.
 
 ## Primeros Pasos
 
-Aquí se explica cómo configurar y ejecutar el proyecto localmente.
-
 ### Prerrequisitos
 
-*   **Python 3.10+**
+*   **Python 3.11+**
 *   **Git**
-*   **`uv`:** Un gestor de paquetes y entornos virtuales de Python extremadamente rápido. Si no lo tienes, instálalo con `pip install uv`.
-*   **FFmpeg:** Esta es una dependencia del sistema, no un paquete de Python. Debes instalarla por separado.
-    *   **macOS (usando Homebrew):** `brew install ffmpeg`
-    *   **Linux (usando apt):** `sudo apt update && sudo apt install ffmpeg`
+*   **`uv`:** Un gestor de paquetes de Python extremadamente rápido. (`pip install uv`)
+*   **FFmpeg:** Requerido por las librerías de video.
+    *   macOS: `brew install ffmpeg`
+    *   Linux: `sudo apt update && sudo apt install ffmpeg`
 
-### Instalación y Configuración
+### Instalación
 
 1.  **Clona el repositorio:**
     ```sh
-    git clone https://github.com/tu_usuario/film-attractor-analyzer.git
+    git clone https://github.com/manugarciat/film-attractor-analyzer.git
     cd film-attractor-analyzer
     ```
 
-2.  **Crea y activa el entorno virtual con `uv`:**
+2.  **Configura el entorno con `uv`:**
     ```sh
-    # Crea el entorno virtual en una carpeta .venv
-    uv venv
-
-    # Activa el entorno
-    source .venv/bin/activate
+    uv venv           # Crea el entorno virtual
+    source .venv/bin/activate  # Activa el entorno
+    uv sync           # Instala todas las dependencias
     ```
-
-3.  **Instala las dependencias:**
-    Este proyecto utiliza `uv` y un archivo `pyproject.toml` para gestionar sus dependencias, siguiendo las prácticas modernas de empaquetado en Python.
-    
-    Una vez que el entorno virtual está activado, sincroniza las dependencias con el siguiente comando:
-    ```sh
-    uv sync
-    ```
-    Esto leerá el archivo `pyproject.toml` y `uv.lock`, e instalará todas las librerías necesarias de forma muy rápida y precisa.
-
-### Añadiendo Nuevas Dependencias (para Desarrollo)
-
-Si necesitas añadir una nueva librería al proyecto durante el desarrollo, no la instales directamente con `pip`. En su lugar, usa el comando `add` de `uv`:
-
-```sh
-# Ejemplo para añadir una nueva librería
-uv add [nombre-del-paquete]
-
-# Por ejemplo, para añadir sentence-transformers:
-uv add sentence-transformers
-```
-Este comando añadirá la librería a tu entorno virtual y actualizará automáticamente el archivo `pyproject.toml`. No olvides hacer commit de los cambios en `pyproject.toml` y `uv.lock` para que los demás puedan sincronizar el proyecto.
 
 ## Uso
 
-El script principal se ejecuta desde la línea de comandos. El objetivo es que acepte un video y produzca un JSON.
+### 1. Análisis de Película (`src/main.py`)
+Este es el script principal. Procesa un video y genera un archivo Parquet.
 
 ```sh
-python analyze.py --video /ruta/a/tu/video.mp4 --subtitles /ruta/a/tus/subs.srt --output /ruta/de/salida/data.json
+# Ejecución básica
+python src/main.py --video "mi_pelicula.mp4"
+
+# Opciones avanzadas
+python src/main.py --video "mi_pelicula.mp4" --frame-step 10 --save-keyframes
 ```
-Esto procesará el video y los subtítulos, y guardará un archivo `data.json` en la ubicación especificada con todas las características extraídas.
 
-## Hoja de Ruta del Proyecto
+*   `--video`: Nombre del archivo en `data/raw/` (o ruta absoluta).
+*   `--output`: (Opcional) Ruta de salida personalizada.
+*   `--frame-step`: Cada cuántos frames analizar (mayor = más rápido, menor = más preciso).
+*   `--save-keyframes`: Guarda una imagen representativa (JPG) de cada plano detectado.
 
-*   [ ] **Fase 1: Análisis de Ritmo.** Implementar la detección de cortes y el cálculo de duración de planos.
-*   [ ] **Fase 2: Análisis Visual Básico.** Implementar la extracción de métricas simples por frame (movimiento, entropía, contraste).
-*   [ ] **Fase 3: Análisis Visual Avanzado.** Implementar la detección de formas (rectas vs. orgánicas).
-*   [ ] **Fase 4: Análisis Narrativo.** Implementar el análisis de sentimiento y la generación de embeddings para los subtítulos.
-*   [ ] **Fase 5: API.** Refactorizar el código para que pueda ser servido a través de una API simple usando Flask o FastAPI.
+### 2. Visualización Rápida (`visualize.py`)
+Genera histogramas de todas las métricas extraídas para una inspección rápida.
+
+```sh
+python visualize.py --input "data/processed/mi_pelicula.parquet"
+```
+Esto generará imágenes PNG en la carpeta `visualizations/`.
+
+## Tests
+
+El proyecto incluye una suite de tests para verificar los detectores.
+
+```sh
+# Ejecutar todos los tests
+python -m unittest discover tests
+```
+
+## Hoja de Ruta (Roadmap)
+
+*   [x] **Fase 1: Infraestructura.** Configuración de proyecto con `uv`, Polars y estructura modular.
+*   [x] **Fase 2: Pipeline Base.** Detección de cortes y generación de Parquet.
+*   [x] **Fase 3: Color Avanzado.** Implementación de espacio CIELAB para topología de color.
+*   [x] **Fase 4: Métricas Visuales.** Brillo, Contraste, Entropía y Movimiento.
+*   [ ] **Fase 5: Análisis Narrativo.** Integración con embeddings de texto (Sentence Transformers) para subtítulos.
+*   [ ] **Fase 6: API Server.** Exponer los resultados vía API para el visualizador 3D.
 
 ## Inspiración y Fundamento Teórico
 
