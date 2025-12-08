@@ -17,7 +17,7 @@ def calculate_circular_mean(angles_deg: List[float]) -> float:
     return (np.rad2deg(mean_angle_rad) + 360) % 360
 
 
-def analyze_shot_features(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
+def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
     """
     Analiza Color, Textura y Estructura.
     """
@@ -66,7 +66,7 @@ def analyze_shot_features(video_path: str, shots: List[Tuple[float, float]], fra
             # Hue (Circular mean del frame actual)
             hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
             hue = hsv[:, :, 0].astype(np.float32) * 2
-            vals_hue_means.append(calculate_circular_mean(hue.flatten()))
+            vals_hue_means.extend(hue.flatten())
 
             # --- 2. PROCESAMIENTO ESTRUCTURAL ---
 
