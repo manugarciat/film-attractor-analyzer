@@ -53,7 +53,7 @@ def analyze_motion_for_shots(
             mag, _ = cv2.cartToPolar(flow[..., 0], flow[..., 1])
 
             # Normalizar la magnitud si la opción está activada
-            normalized_mag = mag / diagonal
+            normalized_mag = mag / diagonal * 100 if normalize else mag
             shot_motion_magnitudes.append(np.mean(normalized_mag))
 
             prev_gray = gray

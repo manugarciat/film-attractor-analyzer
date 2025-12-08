@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 from skimage.measure import shannon_entropy
+from skimage import color
 from typing import List, Tuple, Dict
 import sys
 
@@ -9,77 +10,107 @@ def calculate_circular_mean(angles_deg: List[float]) -> float:
     """
     Calcula el promedio circular de una lista de ángulos en grados.
     """
-    if not angles_deg:
-        return 0.0
-    # Convertir grados a radianes para las funciones trigonométricas
+    if not angles_deg: return 0.0
     angles_rad = np.deg2rad(angles_deg)
-
-    # Promediar los componentes x e y de los vectores unitarios
     mean_cos = np.mean(np.cos(angles_rad))
     mean_sin = np.mean(np.sin(angles_rad))
-
-    # Calcular el ángulo promedio usando atan2
     mean_angle_rad = np.arctan2(mean_sin, mean_cos)
-
-    # Convertir de vuelta a grados y asegurar que esté en el rango 0-360
-    mean_angle_deg = np.rad2deg(mean_angle_rad)
-    return (mean_angle_deg + 360) % 360
+    return (np.rad2deg(mean_angle_rad) + 360) % 360
 
 
 def analyze_color_for_shots(video_path: str, shots: List[Tuple[float, float]], frame_step: int = 15) -> List[Dict]:
     """
-    Analiza métricas de color (brillo, contraste, entropía y hue promedio) para cada plano.
+    Analiza Color y Textura.
     """
     results = []
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
-        print(f"Error: No se pudo abrir el video en {video_path}", file=sys.stderr)
+        print(f"Error: No se pudo abrir {video_path}", file=sys.stderr)
         return [{} for _ in shots]
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 24
 
-    print(f"Iniciando análisis de color y textura para {len(shots)} planos (muestreando cada {frame_step} frames)...")
+
+
+    print(f"Iniciando análisis de color para {len(shots)} planos. Frame step: {frame_step}")
+
+    # Width for Lab color processing (speed optimization)
+    process_width = 320
 
     for i, (start_time, end_time) in enumerate(shots):
-        shot_brightness, shot_contrast, shot_entropy, shot_hues = [], [], [], []
+        # Listas para guardar los valores de LOS FRAMES MUESTREADOS
+        vals_brightness = []
+        vals_contrast = []
+        vals_entropy = []  # Textura (Ruido) - Grayscale
+        
+        # New Lab metrics
+        vals_L = []
+        vals_a = []
+        vals_b = []
+        vals_entropy_lab = [] # Textura (Ruido) - L channel
 
-        start_frame = int(start_time * fps) + 1 #sumo 1 por las dudas que tome el plano anterior
-        end_frame = int(end_time * fps) - 1 # lo mismo
+        vals_hue_means = []
+
+        start_frame = int(start_time * fps) + 1
+        end_frame = int(end_time * fps) - 1
 
         for frame_num in range(start_frame, end_frame, frame_step):
             cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
             ret, frame = cap.read()
-            if not ret:
-                continue
+            if not ret: continue
 
-            # --- ANÁLISIS DE HUE ---
-            # 1. Convertir a espacio de color HSV
-            hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
-            hue_channel = hsv_frame[:, :, 0]
-
-            # OpenCV usa un rango de 0-179 para hue. Lo escalamos a 0-359.
-            hue_channel_360 = hue_channel.astype(np.float32) * 2
-            # Almacenamos todos los valores de hue de los píxeles del frame
-            shot_hues.extend(hue_channel_360.flatten())
-
-            # --- ANÁLISIS DE ESCALA DE GRISES ---
+            # --- 1. PROCESAMIENTO BÁSICO (Grayscale) ---
             gray_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            shot_brightness.append(np.mean(gray_frame))
-            shot_contrast.append(np.std(gray_frame))
-            shot_entropy.append(shannon_entropy(gray_frame))
 
-        # Calcular el promedio de las métricas para el plano completo
+            # Color metrics (Legacy)
+            vals_brightness.append(np.mean(gray_frame))
+            vals_contrast.append(np.std(gray_frame))
+
+            # Entropía (Legacy)
+            vals_entropy.append(shannon_entropy(gray_frame))
+
+            # Hue (Circular mean del frame actual)
+            hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+            hue = hsv[:, :, 0].astype(np.float32) * 2
+            vals_hue_means.extend(hue.flatten())
+            
+            # --- 2. LAB COLOR ANALYSIS (Topological) ---
+            h, w = frame.shape[:2]
+            scale = process_width / w
+            small_frame = cv2.resize(frame, (process_width, int(h * scale)))
+            
+            # OpenCV loads in BGR, convert to RGB first as skimage expects RGB
+            rgb_frame = cv2.cvtColor(small_frame, cv2.COLOR_BGR2RGB)
+            lab_frame = color.rgb2lab(rgb_frame) # Returns floats: L(0-100), a/b(-128 to 128)
+
+            # Promedio DEL FRAME (Centroide del frame actual)
+            mean_L_frame = np.mean(lab_frame[:, :, 0])
+            mean_a_frame = np.mean(lab_frame[:, :, 1])
+            mean_b_frame = np.mean(lab_frame[:, :, 2])
+            
+            vals_L.append(mean_L_frame)
+            vals_a.append(mean_a_frame)
+            vals_b.append(mean_b_frame)
+
+            # Entropía sobre L channel
+            vals_entropy_lab.append(shannon_entropy(lab_frame[:, :, 0]))
+
+
         shot_metrics = {
-            'avg_brightness': round(np.mean(shot_brightness), 4) if shot_brightness else 0.0,
-            'avg_contrast': round(np.mean(shot_contrast), 4) if shot_contrast else 0.0,
-            'avg_entropy': round(np.mean(shot_entropy), 4) if shot_entropy else 0.0,
-            # Calculamos el promedio circular de TODOS los hues del plano
-            'avg_hue': round(calculate_circular_mean(shot_hues), 4) if shot_hues else 0.0,
+            'avg_brightness': round(np.mean(vals_brightness), 4) if vals_brightness else 0,
+            'avg_contrast': round(np.mean(vals_contrast), 4) if vals_contrast else 0,
+            'avg_entropy': round(np.mean(vals_entropy), 4) if vals_entropy else 0,
+            'avg_hue': round(calculate_circular_mean(vals_hue_means), 4) if vals_hue_means else 0,
+            
+            # New Lab Metrics
+            'avg_L': round(np.mean(vals_L), 4) if vals_L else 0,
+            'avg_a': round(np.mean(vals_a), 4) if vals_a else 0,
+            'avg_b': round(np.mean(vals_b), 4) if vals_b else 0,
+            'avg_entropy_lab': round(np.mean(vals_entropy_lab), 4) if vals_entropy_lab else 0,
+            'color_dynamic_range': round(np.std(vals_a) + np.std(vals_b), 4) if vals_a else 0
         }
         results.append(shot_metrics)
-
         print(f"  -> Plano {i + 1}/{len(shots)} procesado.", end='\r')
 
     cap.release()
-    print("\nAnálisis de color y textura completado.")
     return results

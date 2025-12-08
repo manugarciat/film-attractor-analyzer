@@ -1,0 +1,3502 @@
+[
+  {
+    "shot_number": 0,
+    "duration": 7.0,
+    "avg_hue": 0,
+    "avg_motion": 0.5,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 1,
+    "duration": 7.197167354083589,
+    "avg_hue": 2,
+    "avg_motion": 0.5993346653975307,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 2,
+    "duration": 7.387346992146174,
+    "avg_hue": 4,
+    "avg_motion": 0.6947091711543253,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 3,
+    "duration": 7.5685825691947635,
+    "avg_hue": 6,
+    "avg_motion": 0.7823212366975177,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 4,
+    "duration": 7.738969840299784,
+    "avg_hue": 8,
+    "avg_motion": 0.8586780454497613,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 5,
+    "duration": 7.896675920629695,
+    "avg_hue": 10,
+    "avg_motion": 0.9207354924039483,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 6,
+    "duration": 8.039957925041282,
+    "avg_hue": 12,
+    "avg_motion": 0.9660195429836131,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 7,
+    "duration": 8.16718080017014,
+    "avg_hue": 14,
+    "avg_motion": 0.9927248649942302,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 8,
+    "duration": 8.276834169804815,
+    "avg_hue": 16,
+    "avg_motion": 0.9997868015207525,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 9,
+    "duration": 8.367548023960321,
+    "avg_hue": 18,
+    "avg_motion": 0.9869238154390976,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 10,
+    "duration": 8.438107093396539,
+    "avg_hue": 20,
+    "avg_motion": 0.9546487134128409,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 11,
+    "duration": 8.487463764241882,
+    "avg_hue": 22,
+    "avg_motion": 0.904248201909795,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 12,
+    "duration": 8.514749401753809,
+    "avg_hue": 24,
+    "avg_motion": 0.8377315902755753,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 13,
+    "duration": 8.519283967932498,
+    "avg_hue": 26,
+    "avg_motion": 0.7577506859107321,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 14,
+    "duration": 8.500583834545896,
+    "avg_hue": 28,
+    "avg_motion": 0.6674940750779523,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 15,
+    "duration": 8.45836771095575,
+    "avg_hue": 30,
+    "avg_motion": 0.5705600040299336,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 16,
+    "duration": 8.39256062477734,
+    "avg_hue": 32,
+    "avg_motion": 0.47081292828620996,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 17,
+    "duration": 8.303295912674901,
+    "avg_hue": 34,
+    "avg_motion": 0.37222944898658417,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 18,
+    "duration": 8.19091519829772,
+    "avg_hue": 36,
+    "avg_motion": 0.2787397783525738,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 19,
+    "duration": 8.055966354302596,
+    "avg_hue": 38,
+    "avg_motion": 0.19407105452864037,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 20,
+    "duration": 7.8991994653876425,
+    "avg_hue": 40,
+    "avg_motion": 0.1215987523460359,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 21,
+    "duration": 7.721560829081202,
+    "avg_hue": 42,
+    "avg_motion": 0.06421211379320596,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 22,
+    "duration": 7.524185050490335,
+    "avg_hue": 44,
+    "avg_motion": 0.02419896305524194,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 23,
+    "duration": 7.308385306121755,
+    "avg_hue": 46,
+    "avg_motion": 0.00315449818326774,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 24,
+    "duration": 7.075641870055648,
+    "avg_hue": 48,
+    "avg_motion": 0.0019176955820797148,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 25,
+    "duration": 6.82758901299845,
+    "avg_hue": 50,
+    "avg_motion": 0.020537862668430773,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 26,
+    "duration": 6.5660004008921025,
+    "avg_hue": 52,
+    "avg_motion": 0.05827267213992343,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 27,
+    "duration": 6.292773134653743,
+    "avg_hue": 54,
+    "avg_motion": 0.11361775622200643,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 28,
+    "duration": 6.009910586112291,
+    "avg_hue": 56,
+    "avg_motion": 0.18436668106383958,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 29,
+    "duration": 5.7195041971626965,
+    "avg_hue": 58,
+    "avg_motion": 0.2676989102931217,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 30,
+    "duration": 5.42371441945514,
+    "avg_hue": 60,
+    "avg_motion": 0.36029225090053707,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 31,
+    "duration": 5.124750980472766,
+    "avg_hue": 62,
+    "avg_motion": 0.4584552985912518,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 32,
+    "duration": 4.824852668542262,
+    "avg_hue": 64,
+    "avg_motion": 0.5582746024252468,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 33,
+    "duration": 4.526266834100035,
+    "avg_hue": 66,
+    "avg_motion": 0.6557706817566893,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 34,
+    "duration": 4.231228807355287,
+    "avg_hue": 68,
+    "avg_motion": 0.7470566755693044,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 35,
+    "duration": 3.941941433321776,
+    "avg_hue": 70,
+    "avg_motion": 0.8284932993593945,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 36,
+    "duration": 3.6605549240241206,
+    "avg_hue": 72,
+    "avg_motion": 0.8968339319245766,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 37,
+    "duration": 3.3891472245339873,
+    "avg_hue": 74,
+    "avg_motion": 0.9493540479058135,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 38,
+    "duration": 3.1297050843875542,
+    "avg_hue": 76,
+    "avg_motion": 0.9839598360157433,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 39,
+    "duration": 2.8841060189294776,
+    "avg_hue": 78,
+    "avg_motion": 0.9992716726873025,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 40,
+    "duration": 2.654101336289859,
+    "avg_hue": 80,
+    "avg_motion": 0.994679123311691,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 41,
+    "duration": 2.441300395117752,
+    "avg_hue": 82,
+    "avg_motion": 0.9703652783398863,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 42,
+    "duration": 2.247156245973109,
+    "avg_hue": 84,
+    "avg_motion": 0.9272994540441403,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 43,
+    "duration": 2.072952795540548,
+    "avg_hue": 86,
+    "avg_motion": 0.8671985489370567,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 44,
+    "duration": 1.9197936177102761,
+    "avg_hue": 88,
+    "avg_motion": 0.7924585964458808,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 45,
+    "duration": 1.788592519224328,
+    "avg_hue": 90,
+    "avg_motion": 0.7060592426208783,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 46,
+    "duration": 1.6800659501734225,
+    "avg_hue": 92,
+    "avg_motion": 0.6114449570501229,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 47,
+    "duration": 1.5947273313246906,
+    "avg_hue": 94,
+    "avg_motion": 0.5123877127266789,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 48,
+    "duration": 1.532883351245827,
+    "avg_hue": 96,
+    "avg_motion": 0.4128366093885093,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 49,
+    "duration": 1.49463226665672,
+    "avg_hue": 98,
+    "avg_motion": 0.3167604353740358,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 50,
+    "duration": 1.4798642195798557,
+    "avg_hue": 100,
+    "avg_motion": 0.22798944455531506,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 51,
+    "duration": 1.488263564874091,
+    "avg_hue": 102,
+    "avg_motion": 0.15006265620322817,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 52,
+    "duration": 1.5193131818217989,
+    "avg_hue": 104,
+    "avg_motion": 0.08608676545717314,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 53,
+    "duration": 1.5723007237956264,
+    "avg_hue": 106,
+    "avg_motion": 0.03861228919359633,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 54,
+    "duration": 1.6463267408539033,
+    "avg_hue": 108,
+    "avg_motion": 0.009531884966754223,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 55,
+    "duration": 1.7403145915942888,
+    "avg_hue": 110,
+    "avg_motion": 4.896724648262296e-06,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 56,
+    "duration": 1.8530220429180417,
+    "avg_hue": 112,
+    "avg_motion": 0.010411135424341522,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 57,
+    "duration": 1.9830544396985443,
+    "avg_hue": 114,
+    "avg_motion": 0.040335737167662145,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 58,
+    "duration": 2.1288793108733053,
+    "avg_hue": 116,
+    "avg_motion": 0.08858570251564607,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 59,
+    "duration": 2.2888422643426196,
+    "avg_hue": 118,
+    "avg_motion": 0.15323745761143887,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 60,
+    "duration": 2.4611840104012574,
+    "avg_hue": 120,
+    "avg_motion": 0.23171354099978253,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 61,
+    "duration": 2.6440583423776873,
+    "avg_hue": 122,
+    "avg_motion": 0.3208853588815865,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 62,
+    "duration": 2.835550893818448,
+    "avg_hue": 124,
+    "avg_motion": 0.4171979122758453,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 63,
+    "duration": 3.0336984840260173,
+    "avg_hue": 126,
+    "avg_motion": 0.5168115236105693,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 64,
+    "duration": 3.236508858111481,
+    "avg_hue": 128,
+    "avg_motion": 0.6157549125507695,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 65,
+    "duration": 3.4419806240145387,
+    "avg_hue": 130,
+    "avg_motion": 0.7100835184133205,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 66,
+    "duration": 3.648123187209028,
+    "avg_hue": 132,
+    "avg_motion": 0.7960367573536122,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 67,
+    "duration": 3.8529764840693286,
+    "avg_hue": 134,
+    "avg_motion": 0.8701879449762243,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 68,
+    "duration": 4.0546303171182965,
+    "avg_hue": 136,
+    "avg_motion": 0.9295809074282484,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 69,
+    "duration": 4.251243099587791,
+    "avg_hue": 138,
+    "avg_motion": 0.9718478347220524,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 70,
+    "duration": 4.441059822855985,
+    "avg_hue": 140,
+    "avg_motion": 0.9953036778474351,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 71,
+    "duration": 4.622429068319201,
+    "avg_hue": 142,
+    "avg_motion": 0.9990133263581809,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 72,
+    "duration": 4.793818895030013,
+    "avg_hue": 144,
+    "avg_motion": 0.9828288882746388,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 73,
+    "duration": 4.9538314458892545,
+    "avg_hue": 146,
+    "avg_motion": 0.9473955860702516,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 74,
+    "duration": 5.101216128202438,
+    "avg_hue": 148,
+    "avg_motion": 0.8941260336876582,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 75,
+    "duration": 5.234881238870356,
+    "avg_hue": 150,
+    "avg_motion": 0.8251439200785584,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 76,
+    "duration": 5.35390392023414,
+    "avg_hue": 152,
+    "avg_motion": 0.7431993444268991,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 77,
+    "duration": 5.457538349478985,
+    "avg_hue": 154,
+    "avg_motion": 0.6515591783728512,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 78,
+    "duration": 5.54522208234893,
+    "avg_hue": 156,
+    "avg_motion": 0.5538768261497211,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 79,
+    "duration": 5.616580490558529,
+    "avg_hue": 158,
+    "avg_motion": 0.4540465748861592,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 80,
+    "duration": 5.671429251519539,
+    "avg_hue": 160,
+    "avg_motion": 0.35604834166746735,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 81,
+    "duration": 5.709774868639023,
+    "avg_hue": 162,
+    "avg_motion": 0.2637890068007669,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 82,
+    "duration": 5.731813220293008,
+    "avg_hue": 164,
+    "avg_motion": 0.1809466588260249,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 83,
+    "duration": 5.737926155438278,
+    "avg_hue": 166,
+    "avg_motion": 0.11082396073285078,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 84,
+    "duration": 5.728676173495162,
+    "avg_hue": 168,
+    "avg_motion": 0.056216483209247714,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 85,
+    "duration": 5.704799245419395,
+    "avg_hue": 170,
+    "avg_motion": 0.019301254060221595,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 86,
+    "duration": 5.667195851588276,
+    "avg_hue": 172,
+    "avg_motion": 0.0015499669792019555,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 87,
+    "duration": 5.616920330068102,
+    "avg_hue": 174,
+    "avg_motion": 0.0036703097646836325,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 88,
+    "duration": 5.555168645826685,
+    "avg_hue": 176,
+    "avg_motion": 0.025577751040938013,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 89,
+    "duration": 5.483264707336517,
+    "avg_hue": 178,
+    "avg_motion": 0.06639891025720934,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 90,
+    "duration": 5.402645371621953,
+    "avg_hue": 180,
+    "avg_motion": 0.12450637661416192,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 91,
+    "duration": 5.3148442919913315,
+    "avg_hue": 182,
+    "avg_motion": 0.19758358879685795,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 92,
+    "duration": 5.2214747743303835,
+    "avg_hue": 184,
+    "avg_motion": 0.28271718896405323,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 93,
+    "duration": 5.12421181780014,
+    "avg_hue": 186,
+    "avg_motion": 0.37651316913168953,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 94,
+    "duration": 5.024773523980935,
+    "avg_hue": 188,
+    "avg_motion": 0.4752321795608163,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 95,
+    "duration": 4.9249020648523345,
+    "avg_hue": 190,
+    "avg_motion": 0.5749386048314762,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 96,
+    "duration": 4.826344404432932,
+    "avg_hue": 192,
+    "avg_motion": 0.6716574644099493,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 97,
+    "duration": 4.730832971379928,
+    "avg_hue": 194,
+    "avg_motion": 0.7615328825788497,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 98,
+    "duration": 4.640066480341295,
+    "avg_hue": 196,
+    "avg_motion": 0.8409818100340678,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 99,
+    "duration": 4.55569109835826,
+    "avg_hue": 198,
+    "avg_motion": 0.9068368687535526,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 100,
+    "duration": 4.479282149147712,
+    "avg_hue": 200,
+    "avg_motion": 0.9564726253638138,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 101,
+    "duration": 4.412326542687742,
+    "avg_hue": 202,
+    "avg_motion": 0.9879102588834882,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 102,
+    "duration": 4.356206110238875,
+    "avg_hue": 204,
+    "avg_motion": 0.9998964500713347,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 103,
+    "duration": 4.3121820158316915,
+    "avg_hue": 206,
+    "avg_motion": 0.9919533473093081,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 104,
+    "duration": 4.281380404429447,
+    "avg_hue": 208,
+    "avg_motion": 0.9643976170386201,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 105,
+    "duration": 4.264779434540341,
+    "avg_hue": 210,
+    "avg_motion": 0.918327819268028,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 106,
+    "duration": 4.263197829132708,
+    "avg_hue": 212,
+    "avg_motion": 0.85558061145299,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 107,
+    "duration": 4.277285063436837,
+    "avg_hue": 214,
+    "avg_motion": 0.7786575267588293,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 108,
+    "duration": 4.3075132917522865,
+    "avg_hue": 216,
+    "avg_motion": 0.6906252458274701,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 109,
+    "duration": 4.354171097884177,
+    "avg_hue": 218,
+    "avg_motion": 0.5949933378977189,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 110,
+    "duration": 4.417359135481113,
+    "avg_hue": 220,
+    "avg_motion": 0.49557434535479805,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 111,
+    "duration": 4.496987705524843,
+    "avg_hue": 222,
+    "avg_motion": 0.39633178969661886,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 112,
+    "duration": 4.592776298717866,
+    "avg_hue": 224,
+    "avg_motion": 0.3012221584392819,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 113,
+    "duration": 4.704255110725254,
+    "avg_hue": 226,
+    "avg_motion": 0.21403717244521808,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 114,
+    "duration": 4.830768518348968,
+    "avg_hue": 228,
+    "avg_motion": 0.13825262197787747,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 115,
+    "duration": 4.971480484946184,
+    "avg_hue": 230,
+    "avg_motion": 0.07688979791241468,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 116,
+    "duration": 5.125381843945223,
+    "avg_hue": 232,
+    "avg_motion": 0.032395042402729946,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 117,
+    "duration": 5.291299390358763,
+    "avg_hue": 234,
+    "avg_motion": 0.006542220939675325,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 118,
+    "duration": 5.467906691933827,
+    "avg_hue": 236,
+    "avg_motion": 0.0003620039316861723,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 119,
+    "duration": 5.653736514194389,
+    "avg_hue": 238,
+    "avg_motion": 0.014100777128068342,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 120,
+    "duration": 5.847194737299862,
+    "avg_hue": 240,
+    "avg_motion": 0.04721081899668805,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 121,
+    "duration": 6.046575627524596,
+    "avg_hue": 242,
+    "avg_motion": 0.09837213665302369,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 122,
+    "duration": 6.250078312411516,
+    "avg_hue": 244,
+    "avg_motion": 0.1655450898109892,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 123,
+    "duration": 6.455824296405336,
+    "avg_hue": 246,
+    "avg_motion": 0.24605170480468896,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 124,
+    "duration": 6.661875843149816,
+    "avg_hue": 248,
+    "avg_motion": 0.3366824369476389,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 125,
+    "duration": 6.866255041746598,
+    "avg_hue": 250,
+    "avg_motion": 0.4338241249511135,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 126,
+    "duration": 7.066963367209107,
+    "avg_hue": 252,
+    "avg_motion": 0.5336040362627392,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 127,
+    "duration": 7.262001540175256,
+    "avg_hue": 254,
+    "avg_motion": 0.6320442606922364,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 128,
+    "duration": 7.449389487719463,
+    "avg_hue": 256,
+    "avg_motion": 0.7252202971376946,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 129,
+    "duration": 7.627186205860411,
+    "avg_hue": 258,
+    "avg_motion": 0.8094175110600197,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 130,
+    "duration": 7.793509325109329,
+    "avg_hue": 260,
+    "avg_motion": 0.8812792252398014,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 131,
+    "duration": 7.946554183137186,
+    "avg_hue": 262,
+    "avg_motion": 0.9379405399054455,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 132,
+    "duration": 8.084612213331507,
+    "avg_hue": 264,
+    "avg_motion": 0.9771425472463491,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 133,
+    "duration": 8.20608846461823,
+    "avg_hue": 266,
+    "avg_motion": 0.9973223869389191,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 134,
+    "duration": 8.309518076375536,
+    "avg_hue": 268,
+    "avg_motion": 0.9976755524557795,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 135,
+    "duration": 8.393581542481396,
+    "avg_hue": 270,
+    "avg_motion": 0.9781879642022515,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 136,
+    "duration": 8.457118610412643,
+    "avg_hue": 272,
+    "avg_motion": 0.9396365308253614,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 137,
+    "duration": 8.499140674733244,
+    "avg_hue": 274,
+    "avg_motion": 0.8835581763177639,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 138,
+    "duration": 8.518841539138922,
+    "avg_hue": 276,
+    "avg_motion": 0.8121885677081957,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 139,
+    "duration": 8.515606437317274,
+    "avg_hue": 278,
+    "avg_motion": 0.7283729860720964,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 140,
+    "duration": 8.48901922007635,
+    "avg_hue": 280,
+    "avg_motion": 0.6354528941539346,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 141,
+    "duration": 8.438867634319422,
+    "avg_hue": 282,
+    "avg_motion": 0.5371327227921789,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 142,
+    "duration": 8.365146638318336,
+    "avg_hue": 284,
+    "avg_motion": 0.43733218695178366,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 143,
+    "duration": 8.268059717174674,
+    "avg_hue": 286,
+    "avg_motion": 0.340030019057901,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 144,
+    "duration": 8.148018182163064,
+    "avg_hue": 288,
+    "avg_motion": 0.2491053494897129,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 145,
+    "duration": 8.005638457626755,
+    "avg_hue": 290,
+    "avg_motion": 0.16818305789351623,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 146,
+    "duration": 7.8417373790432165,
+    "avg_hue": 292,
+    "avg_motion": 0.10048926067019204,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 147,
+    "duration": 7.657325545597741,
+    "avg_hue": 294,
+    "avg_motion": 0.04872269589490652,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 148,
+    "duration": 7.453598789899413,
+    "avg_hue": 296,
+    "avg_motion": 0.014947133146407332,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 149,
+    "duration": 7.231927846153834,
+    "avg_hue": 298,
+    "avg_motion": 0.0005090975265252817,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 150,
+    "duration": 6.993846315984285,
+    "avg_hue": 300,
+    "avg_motion": 0.005984187953569087,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 151,
+    "duration": 6.741037047989387,
+    "avg_hue": 302,
+    "avg_motion": 0.031154129849860046,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 152,
+    "duration": 6.475317062872106,
+    "avg_hue": 304,
+    "avg_motion": 0.0750154770603369,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 153,
+    "duration": 6.198621170415112,
+    "avg_hue": 306,
+    "avg_motion": 0.1358196160842033,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 154,
+    "duration": 5.912984437567133,
+    "avg_hue": 308,
+    "avg_motion": 0.21114247777713413,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 155,
+    "duration": 5.6205236783140995,
+    "avg_hue": 310,
+    "avg_motion": 0.2979811773384675,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 156,
+    "duration": 5.323418145724182,
+    "avg_hue": 312,
+    "avg_motion": 0.3928737298520579,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 157,
+    "duration": 5.023889614480029,
+    "avg_hue": 314,
+    "avg_motion": 0.4920370686999509,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 158,
+    "duration": 4.724182048265563,
+    "avg_hue": 316,
+    "avg_motion": 0.591517864490294,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 159,
+    "duration": 4.426541050498626,
+    "avg_hue": 318,
+    "avg_motion": 0.687350131824731,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 160,
+    "duration": 4.1331932990526425,
+    "avg_hue": 320,
+    "avg_motion": 0.7757133406208453,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 161,
+    "duration": 3.846326165769659,
+    "avg_hue": 322,
+    "avg_motion": 0.8530847285901673,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 162,
+    "duration": 3.568067719731485,
+    "avg_hue": 324,
+    "avg_motion": 0.9163797426538899,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 163,
+    "duration": 3.3004673094435883,
+    "avg_hue": 326,
+    "avg_motion": 0.9630750103402643,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 164,
+    "duration": 3.0454769133364272,
+    "avg_hue": 328,
+    "avg_motion": 0.9913089386820704,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 165,
+    "duration": 2.8049334403573103,
+    "avg_hue": 330,
+    "avg_motion": 0.9999559300536336,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 166,
+    "duration": 2.5805421529901613,
+    "avg_hue": 332,
+    "avg_motion": 0.9886712561961293,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 167,
+    "duration": 2.373861373893887,
+    "avg_hue": 334,
+    "avg_motion": 0.9579048014454095,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 168,
+    "duration": 2.1862886246036197,
+    "avg_hue": 336,
+    "avg_motion": 0.908883127263221,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 169,
+    "duration": 2.0190483305211147,
+    "avg_hue": 338,
+    "avg_motion": 0.8435605731023696,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 170,
+    "duration": 1.8731812108712393,
+    "avg_hue": 340,
+    "avg_motion": 0.7645413430600119,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 171,
+    "duration": 1.7495354555775098,
+    "avg_hue": 342,
+    "avg_motion": 0.674975684478331,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 172,
+    "duration": 1.6487597732767831,
+    "avg_hue": 344,
+    "avg_motion": 0.578434297524205,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 173,
+    "duration": 1.5712983761285937,
+    "avg_hue": 346,
+    "avg_motion": 0.47876598264152426,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 174,
+    "duration": 1.5173879478639347,
+    "avg_hue": 348,
+    "avg_motion": 0.37994420102310933,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 175,
+    "duration": 1.4870566218521866,
+    "avg_hue": 350,
+    "avg_motion": 0.2859086652519245,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 176,
+    "duration": 1.48012497604044,
+    "avg_hue": 352,
+    "avg_motion": 0.20040827539286737,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 177,
+    "duration": 1.4962090316346632,
+    "avg_hue": 354,
+    "avg_motion": 0.12685166217754185,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 178,
+    "duration": 1.534725222546613,
+    "avg_hue": 356,
+    "avg_motion": 0.06817129565352198,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 179,
+    "duration": 1.5948972831218629,
+    "avg_hue": 358,
+    "avg_motion": 0.02670657685751865,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 180,
+    "duration": 1.6757649826872938,
+    "avg_hue": 0,
+    "avg_motion": 0.004110573278442109,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 181,
+    "duration": 1.776194617199943,
+    "avg_hue": 2,
+    "avg_motion": 0.0012841162731760392,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 182,
+    "duration": 1.8948911509252078,
+    "avg_hue": 4,
+    "avg_motion": 0.018339887763119567,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 183,
+    "duration": 2.030411884794062,
+    "avg_hue": 6,
+    "avg_motion": 0.054597927961569315,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 184,
+    "duration": 2.1811815130478847,
+    "avg_hue": 8,
+    "avg_motion": 0.10861274322467501,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 185,
+    "duration": 2.345508416126128,
+    "avg_hue": 10,
+    "avg_motion": 0.1782309333215003,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 186,
+    "duration": 2.5216020256215512,
+    "avg_hue": 12,
+    "avg_motion": 0.26067704070579256,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 187,
+    "duration": 2.7075910866411785,
+    "avg_hue": 14,
+    "avg_motion": 0.35266419924987125,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 188,
+    "duration": 2.901542634172852,
+    "avg_hue": 16,
+    "avg_motion": 0.45052517122485525,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 189,
+    "duration": 3.10148149315326,
+    "avg_hue": 18,
+    "avg_motion": 0.5503585484962538,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 190,
+    "duration": 3.305410106933148,
+    "avg_hue": 20,
+    "avg_motion": 0.6481842893546926,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 191,
+    "duration": 3.5113284957873176,
+    "avg_hue": 22,
+    "avg_motion": 0.7401023902191295,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 192,
+    "duration": 3.7172541460515443,
+    "avg_hue": 24,
+    "avg_motion": 0.8224483664724365,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 193,
+    "duration": 3.921241631395808,
+    "avg_hue": 26,
+    "avg_motion": 0.8919393438991465,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 194,
+    "duration": 4.1214017706527795,
+    "avg_hue": 28,
+    "avg_motion": 0.945804936520722,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 195,
+    "duration": 4.315920131483216,
+    "avg_hue": 30,
+    "avg_motion": 0.9818976931420439,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 196,
+    "duration": 4.503074695926765,
+    "avg_hue": 32,
+    "avg_motion": 0.9987787094539026,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 197,
+    "duration": 4.681252512488528,
+    "avg_hue": 34,
+    "avg_motion": 0.99577499260707,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 198,
+    "duration": 4.848965169763489,
+    "avg_hue": 36,
+    "avg_motion": 0.9730062913134541,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 199,
+    "duration": 5.004862938597196,
+    "avg_hue": 38,
+    "avg_motion": 0.9313803218428376,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 200,
+    "duration": 5.14774744330235,
+    "avg_hue": 40,
+    "avg_motion": 0.8725565802396744,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 201,
+    "duration": 5.276582737361496,
+    "avg_hue": 42,
+    "avg_motion": 0.7988801834526273,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 202,
+    "duration": 5.390504675195587,
+    "avg_hue": 44,
+    "avg_motion": 0.7132883769222834,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 203,
+    "duration": 5.488828488806121,
+    "avg_hue": 46,
+    "avg_motion": 0.619193435874446,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 204,
+    "duration": 5.571054496230941,
+    "avg_hue": 48,
+    "avg_motion": 0.5203466286749289,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 205,
+    "duration": 5.636871887609908,
+    "avg_hue": 50,
+    "avg_motion": 0.4206886655976455,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 206,
+    "duration": 5.6861605540472455,
+    "avg_hue": 52,
+    "avg_motion": 0.3241925951415918,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 207,
+    "duration": 5.71899094418803,
+    "avg_hue": 54,
+    "avg_motion": 0.23470541112489518,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 208,
+    "duration": 5.735621953300023,
+    "avg_hue": 56,
+    "avg_motion": 0.1557946851811648,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 209,
+    "duration": 5.736496869469216,
+    "avg_hue": 58,
+    "avg_motion": 0.09060633893657616,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 210,
+    "duration": 5.722237421080127,
+    "avg_hue": 60,
+    "avg_motion": 0.04173922604218311,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 211,
+    "duration": 5.693635988863991,
+    "avg_hue": 62,
+    "avg_motion": 0.011141524079989584,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 212,
+    "duration": 5.651646064268304,
+    "avg_hue": 64,
+    "avg_motion": 3.3066870598119635e-05,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 213,
+    "duration": 5.597371053544715,
+    "avg_hue": 66,
+    "avg_motion": 0.008856713548182737,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 214,
+    "duration": 5.53205154359263,
+    "avg_hue": 68,
+    "avg_motion": 0.037260693164336,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 215,
+    "duration": 5.457051161066333,
+    "avg_hue": 70,
+    "avg_motion": 0.08411262868570085,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 216,
+    "duration": 5.373841170399211,
+    "avg_hue": 72,
+    "avg_motion": 0.14754468129287596,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 217,
+    "duration": 5.28398396907833,
+    "avg_hue": 74,
+    "avg_motion": 0.22502801521982913,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 218,
+    "duration": 5.189115649588974,
+    "avg_hue": 76,
+    "avg_motion": 0.31347361445568894,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 219,
+    "duration": 5.090927806831245,
+    "avg_hue": 78,
+    "avg_motion": 0.4093554320651561,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 220,
+    "duration": 4.991148777395294,
+    "avg_hue": 80,
+    "avg_motion": 0.5088509625527068,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 221,
+    "duration": 4.891524502792269,
+    "avg_hue": 82,
+    "avg_motion": 0.607993633094112,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 222,
+    "duration": 4.7937992125178726,
+    "avg_hue": 84,
+    "avg_motion": 0.7028309382776712,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 223,
+    "duration": 4.699696124636087,
+    "avg_hue": 86,
+    "avg_motion": 0.7895820140221355,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 224,
+    "duration": 4.610898361394632,
+    "avg_hue": 88,
+    "avg_motion": 0.8647883686964292,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 225,
+    "duration": 4.52903027522249,
+    "avg_hue": 90,
+    "avg_motion": 0.9254517622670593,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 226,
+    "duration": 4.4556393763349025,
+    "avg_hue": 92,
+    "avg_motion": 0.9691537366667772,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 227,
+    "duration": 4.3921790471243805,
+    "avg_hue": 94,
+    "avg_motion": 0.994152032085819,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 228,
+    "duration": 4.339992220607291,
+    "avg_hue": 96,
+    "avg_motion": 0.9994500453725106,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 229,
+    "duration": 4.300296190504273,
+    "avg_hue": 98,
+    "avg_motion": 0.9848365614559595,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 230,
+    "duration": 4.274168709155671,
+    "avg_hue": 100,
+    "avg_motion": 0.9508941738244046,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 231,
+    "duration": 4.262535516524292,
+    "avg_hue": 102,
+    "avg_motion": 0.8989760583613154,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 232,
+    "duration": 4.26615942914687,
+    "avg_hue": 104,
+    "avg_motion": 0.8311520264931188,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 233,
+    "duration": 4.285631102206296,
+    "avg_hue": 106,
+    "avg_motion": 0.7501260083392935,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 234,
+    "duration": 4.321361561066456,
+    "avg_hue": 108,
+    "avg_motion": 0.6591282555512408,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 235,
+    "duration": 4.373576580808314,
+    "avg_hue": 110,
+    "avg_motion": 0.561786561372612,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 236,
+    "duration": 4.442312973708422,
+    "avg_hue": 112,
+    "avg_motion": 0.4619816319708232,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 237,
+    "duration": 4.527416825394946,
+    "avg_hue": 114,
+    "avg_motion": 0.36369237492845974,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 238,
+    "duration": 4.628543700794352,
+    "avg_hue": 116,
+    "avg_motion": 0.27083727275411706,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 239,
+    "duration": 4.745160821140081,
+    "avg_hue": 118,
+    "avg_motion": 0.18711816535026043,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 240,
+    "duration": 4.8765511934517365,
+    "avg_hue": 120,
+    "avg_motion": 0.11587266933816659,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 241,
+    "duration": 5.021819654208552,
+    "avg_hue": 122,
+    "avg_motion": 0.05994111781566902,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 242,
+    "duration": 5.179900769630741,
+    "avg_hue": 124,
+    "avg_motion": 0.021553325239755117,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 243,
+    "duration": 5.349568516241049,
+    "avg_hue": 126,
+    "avg_motion": 0.0022396917607422906,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 244,
+    "duration": 5.529447647393233,
+    "avg_hue": 128,
+    "avg_motion": 0.002770190997742672,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 245,
+    "duration": 5.718026634405098,
+    "avg_hue": 130,
+    "avg_motion": 0.023123673620264074,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 246,
+    "duration": 5.9136720549919755,
+    "avg_hue": 132,
+    "avg_motion": 0.06248871050527666,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 247,
+    "duration": 6.114644287021273,
+    "avg_hue": 134,
+    "avg_motion": 0.11929594185573189,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 248,
+    "duration": 6.319114352348283,
+    "avg_hue": 136,
+    "avg_motion": 0.19128064262326905,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 249,
+    "duration": 6.5251817437795925,
+    "avg_hue": 138,
+    "avg_motion": 0.2755730099491509,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 250,
+    "duration": 6.730893058161615,
+    "avg_hue": 140,
+    "avg_motion": 0.3688125731480356,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 251,
+    "duration": 6.934261250308959,
+    "avg_hue": 142,
+    "avg_motion": 0.46728216506964654,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 252,
+    "duration": 7.133285316052966,
+    "avg_hue": 144,
+    "avg_motion": 0.567056113822832,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 253,
+    "duration": 7.325970208171123,
+    "avg_hue": 146,
+    "avg_motion": 0.6641567469257017,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 254,
+    "duration": 7.510346786397451,
+    "avg_hue": 148,
+    "avg_motion": 0.7547129685552176,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 255,
+    "duration": 7.68449160213952,
+    "avg_hue": 150,
+    "avg_motion": 0.8351145879216874,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 256,
+    "duration": 7.8465463199456496,
+    "avg_hue": 152,
+    "avg_motion": 0.9021562461829571,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 257,
+    "duration": 7.994736581161833,
+    "avg_hue": 154,
+    "avg_motion": 0.9531652039863334,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 258,
+    "duration": 8.127390120559799,
+    "avg_hue": 156,
+    "avg_motion": 0.9861078951522695,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 259,
+    "duration": 8.242953953951439,
+    "avg_hue": 158,
+    "avg_motion": 0.9996709985406553,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 260,
+    "duration": 8.340010463859599,
+    "avg_hue": 160,
+    "avg_motion": 0.9933137960202427,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 261,
+    "duration": 8.417292221101041,
+    "avg_hue": 162,
+    "avg_motion": 0.9672897291942073,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 262,
+    "duration": 8.473695392546393,
+    "avg_hue": 164,
+    "avg_motion": 0.9226362954832115,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 263,
+    "duration": 8.508291599231566,
+    "avg_hue": 166,
+    "avg_motion": 0.8611336863772565,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 264,
+    "duration": 8.520338104266296,
+    "avg_hue": 168,
+    "avg_motion": 0.7852338168186861,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 265,
+    "duration": 8.50928622646641,
+    "avg_hue": 170,
+    "avg_motion": 0.6979625750909171,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 266,
+    "duration": 8.474787893163015,
+    "avg_hue": 172,
+    "avg_motion": 0.6027991902013006,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 267,
+    "duration": 8.416700264039207,
+    "avg_hue": 174,
+    "avg_motion": 0.5035375259999619,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 268,
+    "duration": 8.335088376930054,
+    "avg_hue": 176,
+    "avg_motion": 0.40413483180031706,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 269,
+    "duration": 8.230225786104022,
+    "avg_hue": 178,
+    "avg_motion": 0.3085539793367581,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 270,
+    "duration": 8.102593183428791,
+    "avg_hue": 180,
+    "avg_motion": 0.2206054755741919,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 271,
+    "duration": 7.9528750128128545,
+    "avg_hue": 182,
+    "avg_motion": 0.14379554982007298,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 272,
+    "duration": 7.78195410820774,
+    "avg_hue": 184,
+    "avg_motion": 0.08118637142648427,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 273,
+    "duration": 7.590904405054976,
+    "avg_hue": 186,
+    "avg_motion": 0.03527397076129202,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 274,
+    "duration": 7.380981794172383,
+    "avg_hue": 188,
+    "avg_motion": 0.007888730354055629,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 275,
+    "duration": 7.153613205504782,
+    "avg_hue": 190,
+    "avg_motion": 0.0001224133206900735,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 276,
+    "duration": 6.910384026730877,
+    "avg_hue": 192,
+    "avg_motion": 0.012284638213284516,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 277,
+    "duration": 6.653023978246462,
+    "avg_hue": 194,
+    "avg_motion": 0.04389053550549182,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 278,
+    "duration": 6.383391581368032,
+    "avg_hue": 196,
+    "avg_motion": 0.09368007781044602,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 279,
+    "duration": 6.103457370568854,
+    "avg_hue": 198,
+    "avg_motion": 0.15966831319643865,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 280,
+    "duration": 5.815286013031406,
+    "avg_hue": 200,
+    "avg_motion": 0.23922449895654407,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 281,
+    "duration": 5.521017509651191,
+    "avg_hue": 202,
+    "avg_motion": 0.32917698101857423,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 282,
+    "duration": 5.222847660750364,
+    "avg_hue": 204,
+    "avg_motion": 0.42593963778418537,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 283,
+    "duration": 4.923007987062247,
+    "avg_hue": 206,
+    "avg_motion": 0.5256548474803497,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 284,
+    "duration": 4.623745301958968,
+    "avg_hue": 208,
+    "avg_motion": 0.6243472793660289,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 285,
+    "duration": 4.327301134358736,
+    "avg_hue": 210,
+    "avg_motion": 0.7180823776239125,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 286,
+    "duration": 4.035891203232167,
+    "avg_hue": 212,
+    "avg_motion": 0.8031232196846728,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 287,
+    "duration": 3.751685144115077,
+    "avg_hue": 214,
+    "avg_motion": 0.8760794955372395,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 288,
+    "duration": 3.47678668553134,
+    "avg_hue": 216,
+    "avg_motion": 0.9340426686902108,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 289,
+    "duration": 3.213214468760751,
+    "avg_hue": 218,
+    "avg_motion": 0.9747019303433517,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 290,
+    "duration": 2.962883697996655,
+    "avg_hue": 220,
+    "avg_motion": 0.9964363240422686,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 291,
+    "duration": 2.7275887996902433,
+    "avg_hue": 222,
+    "avg_motion": 0.9983793680970325,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 292,
+    "duration": 2.5089872598562337,
+    "avg_hue": 224,
+    "avg_motion": 0.9804535994728092,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 293,
+    "duration": 2.3085847964163833,
+    "avg_hue": 226,
+    "avg_motion": 0.943373661996614,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 294,
+    "duration": 2.1277220104013876,
+    "avg_hue": 228,
+    "avg_motion": 0.888617815763111,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 295,
+    "duration": 1.9675626451492878,
+    "avg_hue": 230,
+    "avg_motion": 0.818369003569569,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 296,
+    "duration": 1.8290835666761875,
+    "avg_hue": 232,
+    "avg_motion": 0.7354278238751933,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 297,
+    "duration": 1.7130665613128686,
+    "avg_hue": 234,
+    "avg_motion": 0.6431008797783734,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 298,
+    "duration": 1.620092028667849,
+    "avg_hue": 236,
+    "avg_motion": 0.5450689551857327,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 299,
+    "duration": 1.5505346291748099,
+    "avg_hue": 238,
+    "avg_motion": 0.4452402735731459,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 300,
+    "duration": 1.5045609260966337,
+    "avg_hue": 240,
+    "avg_motion": 0.34759468944889166,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 301,
+    "duration": 1.482129042083324,
+    "avg_hue": 242,
+    "avg_motion": 0.2560250241135379,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 302,
+    "duration": 1.4829903304141014,
+    "avg_hue": 244,
+    "avg_motion": 0.1741818711592199,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 303,
+    "duration": 1.5066930410937527,
+    "avg_hue": 246,
+    "avg_motion": 0.10532805882322449,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 304,
+    "duration": 1.5525879422191857,
+    "avg_hue": 248,
+    "avg_motion": 0.05220857132261342,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 305,
+    "duration": 1.619835837680852,
+    "avg_hue": 250,
+    "avg_motion": 0.01694111499580353,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 306,
+    "duration": 1.7074169035082267,
+    "avg_hue": 252,
+    "avg_motion": 0.0009316920336481238,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 307,
+    "duration": 1.8141417471956824,
+    "avg_hue": 254,
+    "avg_motion": 0.004818547608994361,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 308,
+    "duration": 1.9386640773341757,
+    "avg_hue": 256,
+    "avg_motion": 0.028446725055734035,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 309,
+    "duration": 2.0794948549943344,
+    "avg_hue": 258,
+    "avg_motion": 0.07087424350209293,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 310,
+    "duration": 2.2350177837161014,
+    "avg_hue": 260,
+    "avg_motion": 0.13040965167538854,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 311,
+    "duration": 2.4035059818045017,
+    "avg_hue": 262,
+    "avg_motion": 0.20467946072660054,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 312,
+    "duration": 2.5831396690406008,
+    "avg_hue": 264,
+    "avg_motion": 0.29072276774079053,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 313,
+    "duration": 2.7720246900075414,
+    "avg_hue": 266,
+    "avg_motion": 0.385109297592656,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 314,
+    "duration": 2.968211688101124,
+    "avg_hue": 268,
+    "avg_motion": 0.48407615719092856,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 315,
+    "duration": 3.1697157380240255,
+    "avg_hue": 270,
+    "avg_motion": 0.5836778501514035,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 316,
+    "duration": 3.374536240214599,
+    "avg_hue": 272,
+    "avg_motion": 0.6799435712870714,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 317,
+    "duration": 3.580676878277235,
+    "avg_hue": 274,
+    "avg_motion": 0.7690355100802995,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 318,
+    "duration": 3.786165440086155,
+    "avg_hue": 276,
+    "avg_motion": 0.8474018520772696,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 319,
+    "duration": 3.9890733048301548,
+    "avg_hue": 278,
+    "avg_motion": 0.9119183785218609,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 320,
+    "duration": 4.187534401836611,
+    "avg_hue": 280,
+    "avg_motion": 0.9600130190983953,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 321,
+    "duration": 4.37976345252278,
+    "avg_hue": 282,
+    "avg_motion": 0.9897683922585048,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 322,
+    "duration": 4.56407331421441,
+    "avg_hue": 284,
+    "avg_motion": 0.9999982451728033,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 323,
+    "duration": 4.738891253773171,
+    "avg_hue": 286,
+    "avg_motion": 0.9902947458877656,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 324,
+    "duration": 4.90277398989109,
+    "avg_hue": 288,
+    "avg_motion": 0.961044742298726,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 325,
+    "duration": 5.054421355433977,
+    "avg_hue": 290,
+    "avg_motion": 0.9134143397450518,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 326,
+    "duration": 5.192688445219758,
+    "avg_hue": 292,
+    "avg_motion": 0.849302412070132,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 327,
+    "duration": 5.3165961299625915,
+    "avg_hue": 294,
+    "avg_motion": 0.7712648995134788,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 328,
+    "duration": 5.425339833644143,
+    "avg_hue": 296,
+    "avg_motion": 0.6824129114391146,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 329,
+    "duration": 5.518296489125431,
+    "avg_hue": 298,
+    "avg_motion": 0.586288696222909,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 330,
+    "duration": 5.595029605209107,
+    "avg_hue": 300,
+    "avg_motion": 0.4867244229880166,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 331,
+    "duration": 5.655292397419113,
+    "avg_hue": 302,
+    "avg_motion": 0.3876894051150861,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 332,
+    "duration": 5.699028954291745,
+    "avg_hue": 304,
+    "avg_motion": 0.29313185624364024,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 333,
+    "duration": 5.726373430772886,
+    "avg_hue": 306,
+    "avg_motion": 0.20682148745358314,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 334,
+    "duration": 5.737647280193167,
+    "avg_hue": 308,
+    "avg_motion": 0.1321992207804603,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 335,
+    "duration": 5.733354556046496,
+    "avg_hue": 310,
+    "avg_motion": 0.07224001051233886,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 336,
+    "duration": 5.714175334230158,
+    "avg_hue": 312,
+    "avg_motion": 0.029334241150385076,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 337,
+    "duration": 5.680957325322048,
+    "avg_hue": 314,
+    "avg_motion": 0.005192430322075281,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 338,
+    "duration": 5.634705764683138,
+    "avg_hue": 316,
+    "avg_motion": 0.000777035841244722,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 339,
+    "duration": 5.576571685498722,
+    "avg_hue": 318,
+    "avg_motion": 0.016264085552259222,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 340,
+    "duration": 5.5078386961368535,
+    "avg_hue": 320,
+    "avg_motion": 0.05103615965535435,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 341,
+    "duration": 5.429908398244196,
+    "avg_hue": 322,
+    "avg_motion": 0.1037070052856644,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 342,
+    "duration": 5.344284595667093,
+    "avg_hue": 324,
+    "avg_motion": 0.1721768020403739,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 343,
+    "duration": 5.252556456443113,
+    "avg_hue": 326,
+    "avg_motion": 0.25371587519181055,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 344,
+    "duration": 5.15638080063314,
+    "avg_hue": 328,
+    "avg_motion": 0.34507351920484464,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 345,
+    "duration": 5.0574636955514745,
+    "avg_hue": 330,
+    "avg_motion": 0.44260759310840636,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 346,
+    "duration": 4.957541546913389,
+    "avg_hue": 332,
+    "avg_motion": 0.5424297211625229,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 347,
+    "duration": 4.858361879486002,
+    "avg_hue": 334,
+    "avg_motion": 0.6405603101286175,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 348,
+    "duration": 4.7616640039493925,
+    "avg_hue": 336,
+    "avg_motion": 0.7330872030935923,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 349,
+    "duration": 4.669159767818391,
+    "avg_hue": 338,
+    "avg_motion": 0.8163216448204238,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 350,
+    "duration": 4.582514587430617,
+    "avg_hue": 340,
+    "avg_motion": 0.8869453407789445,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 351,
+    "duration": 4.503328955181498,
+    "avg_hue": 342,
+    "avg_motion": 0.9421427470772422,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 352,
+    "duration": 4.433120611409956,
+    "avg_hue": 344,
+    "avg_motion": 0.9797133173116919,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 353,
+    "duration": 4.373307563657823,
+    "avg_hue": 346,
+    "avg_motion": 0.998159231407836,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 354,
+    "duration": 4.325192127507927,
+    "avg_hue": 348,
+    "avg_motion": 0.9967451089801107,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 355,
+    "duration": 4.289946152935801,
+    "avg_hue": 350,
+    "avg_motion": 0.9755273266271873,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 356,
+    "duration": 4.268597588190919,
+    "avg_hue": 352,
+    "avg_motion": 0.9353517703748924,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 357,
+    "duration": 4.2620185197742035,
+    "avg_hue": 354,
+    "avg_motion": 0.8778201128697058,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 358,
+    "duration": 4.2709148122343255,
+    "avg_hue": 356,
+    "avg_motion": 0.8052259597447158,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 359,
+    "duration": 4.295817455414145,
+    "avg_hue": 358,
+    "avg_motion": 0.7204634108009245,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 360,
+    "duration": 4.337075709601929,
+    "avg_hue": 0,
+    "avg_motion": 0.6269116813810182,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 361,
+    "duration": 4.394852120951284,
+    "avg_hue": 2,
+    "avg_motion": 0.5283003837174203,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 362,
+    "duration": 4.469119460710598,
+    "avg_hue": 4,
+    "avg_motion": 0.428560839062034,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 363,
+    "duration": 4.559659622435053,
+    "avg_hue": 6,
+    "avg_motion": 0.3316693483139358,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 364,
+    "duration": 4.666064491636325,
+    "avg_hue": 8,
+    "avg_motion": 0.2414886694504782,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 365,
+    "duration": 4.787738782454067,
+    "avg_hue": 10,
+    "avg_motion": 0.1616140215563462,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 366,
+    "duration": 4.923904816108023,
+    "avg_hue": 12,
+    "avg_motion": 0.09522975478405826,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 367,
+    "duration": 5.073609196309211,
+    "avg_hue": 14,
+    "avg_motion": 0.04498240036215778,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 368,
+    "duration": 5.23573131766824,
+    "avg_hue": 16,
+    "avg_motion": 0.012875161746749852,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 369,
+    "duration": 5.408993624631092,
+    "avg_hue": 18,
+    "avg_motion": 0.0001880532211805397,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 370,
+    "duration": 5.591973520782513,
+    "avg_hue": 20,
+    "avg_motion": 0.007426869765876309,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 371,
+    "duration": 5.783116811661562,
+    "avg_hue": 22,
+    "avg_motion": 0.03430302260860835,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 372,
+    "duration": 5.98075254870127,
+    "avg_hue": 24,
+    "avg_motion": 0.07974504434814167,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 373,
+    "duration": 6.183109127688748,
+    "avg_hue": 26,
+    "avg_motion": 0.14194130497831298,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 374,
+    "duration": 6.388331482387777,
+    "avg_hue": 28,
+    "avg_motion": 0.21841223585944164,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 375,
+    "duration": 6.594499202799833,
+    "avg_hue": 30,
+    "avg_motion": 0.3061091822952848,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 376,
+    "duration": 6.799645398073841,
+    "avg_hue": 32,
+    "avg_motion": 0.4015359437751581,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 377,
+    "duration": 7.001776116405759,
+    "avg_hue": 34,
+    "avg_motion": 0.5008881564554185,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 378,
+    "duration": 7.1988901284720175,
+    "avg_hue": 36,
+    "avg_motion": 0.6002049611405411,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 379,
+    "duration": 7.388998877075982,
+    "avg_hue": 38,
+    "avg_motion": 0.6955269102400243,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 380,
+    "duration": 7.570146393792109,
+    "avg_hue": 40,
+    "avg_motion": 0.7830538184490902,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 381,
+    "duration": 7.7404289834880515,
+    "avg_hue": 42,
+    "avg_motion": 0.8592962641445672,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 382,
+    "duration": 7.898014479690938,
+    "avg_hue": 44,
+    "avg_motion": 0.9212147016135269,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 383,
+    "duration": 8.041160877818838,
+    "avg_hue": 46,
+    "avg_motion": 0.9663406381490105,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 384,
+    "duration": 8.168234159283486,
+    "avg_hue": 48,
+    "avg_motion": 0.9928750450644754,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 385,
+    "duration": 8.277725127325507,
+    "avg_hue": 50,
+    "avg_motion": 0.9997600792903656,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 386,
+    "duration": 8.368265085091195,
+    "avg_hue": 52,
+    "avg_motion": 0.9867212562390776,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 387,
+    "duration": 8.438640197804162,
+    "avg_hue": 54,
+    "avg_motion": 0.9542783926392795,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 388,
+    "duration": 8.487804393813812,
+    "avg_hue": 56,
+    "avg_motion": 0.9037248830833191,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 389,
+    "duration": 8.514890673685878,
+    "avg_hue": 58,
+    "avg_motion": 0.8370761364663679,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 390,
+    "duration": 8.519220712196063,
+    "avg_hue": 60,
+    "avg_motion": 0.7569892279937676,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 391,
+    "duration": 8.500312654939322,
+    "avg_hue": 62,
+    "avg_motion": 0.6666569699774555,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 392,
+    "duration": 8.457887029106605,
+    "avg_hue": 64,
+    "avg_motion": 0.5696806244846229,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 393,
+    "duration": 8.391870706630517,
+    "avg_hue": 66,
+    "avg_motion": 0.4699263323835144,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 394,
+    "duration": 8.302398877175198,
+    "avg_hue": 68,
+    "avg_motion": 0.37137098250732914,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 395,
+    "duration": 8.189815008151786,
+    "avg_hue": 70,
+    "avg_motion": 0.27794366564624584,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 396,
+    "duration": 8.054668788882687,
+    "avg_hue": 72,
+    "avg_motion": 0.19336903409655548,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 397,
+    "duration": 7.897712076016763,
+    "avg_hue": 74,
+    "avg_motion": 0.12101881152746785,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 398,
+    "duration": 7.719892877113755,
+    "avg_hue": 76,
+    "avg_motion": 0.06377737299848257,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 399,
+    "duration": 7.522347428773193,
+    "avg_hue": 78,
+    "avg_motion": 0.02392675402794542,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 400,
+    "duration": 7.306390444585482,
+    "avg_hue": 80,
+    "avg_motion": 0.00305567303831239,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 401,
+    "duration": 7.073503626343056,
+    "avg_hue": 82,
+    "avg_motion": 0.0019961941661325033,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 402,
+    "duration": 6.825322549186378,
+    "avg_hue": 84,
+    "avg_motion": 0.020790555490662777,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 403,
+    "duration": 6.5636220475000835,
+    "avg_hue": 86,
+    "avg_motion": 0.058689485134930997,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 404,
+    "duration": 6.290300243259652,
+    "avg_hue": 88,
+    "avg_motion": 0.11418207237100864,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 405,
+    "duration": 6.007361372008158,
+    "avg_hue": 90,
+    "avg_motion": 0.18505600286277307,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 406,
+    "duration": 5.716897573582638,
+    "avg_hue": 92,
+    "avg_motion": 0.2684857566571487,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 407,
+    "duration": 5.4210698249913944,
+    "avg_hue": 94,
+    "avg_motion": 0.36114525274816167,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 408,
+    "duration": 5.122088201363074,
+    "avg_hue": 96,
+    "avg_motion": 0.459340449430612,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 409,
+    "duration": 4.82219165756305,
+    "avg_hue": 98,
+    "avg_motion": 0.5591566140856323,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 410,
+    "duration": 4.523627527833502,
+    "avg_hue": 100,
+    "avg_motion": 0.6566143912165425,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 411,
+    "duration": 4.228630943614543,
+    "avg_hue": 102,
+    "avg_motion": 0.7478284467949471,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 412,
+    "duration": 3.939404370516898,
+    "avg_hue": 104,
+    "avg_motion": 0.8291623642675252,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 413,
+    "duration": 3.6580974642323323,
+    "avg_hue": 106,
+    "avg_motion": 0.8973736170086639,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 414,
+    "duration": 3.3867874420006396,
+    "avg_hue": 108,
+    "avg_motion": 0.9497428376246291,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 415,
+    "duration": 3.127460161130591,
+    "avg_hue": 110,
+    "avg_motion": 0.9841822305500927,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 416,
+    "duration": 2.881992089049376,
+    "avg_hue": 112,
+    "avg_motion": 0.9993188058689104,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 417,
+    "duration": 2.652133340500884,
+    "avg_hue": 114,
+    "avg_motion": 0.9945491160893433,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 418,
+    "duration": 2.4394919469144796,
+    "avg_hue": 116,
+    "avg_motion": 0.9700633136912762,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 419,
+    "duration": 2.245519510730902,
+    "avg_hue": 118,
+    "avg_motion": 0.9268375703469025,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 420,
+    "duration": 2.0714983837201952,
+    "avg_hue": 120,
+    "avg_motion": 0.8665951600366462,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 421,
+    "duration": 1.918530493196887,
+    "avg_hue": 122,
+    "avg_motion": 0.7917377575536495,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 422,
+    "duration": 1.7875279236805826,
+    "avg_hue": 124,
+    "avg_motion": 0.7052496913087197,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 423,
+    "duration": 1.6792053441281123,
+    "avg_hue": 126,
+    "avg_motion": 0.6105789675741666,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 424,
+    "duration": 1.5940743525516154,
+    "avg_hue": 128,
+    "avg_motion": 0.5114998093545424,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 425,
+    "duration": 1.5324397908165777,
+    "avg_hue": 130,
+    "avg_motion": 0.41196219002570644,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 426,
+    "duration": 1.494398062875593,
+    "avg_hue": 132,
+    "avg_motion": 0.31593436036116385,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 427,
+    "duration": 1.4798374698319865,
+    "avg_hue": 134,
+    "avg_motion": 0.22724464689630702,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 428,
+    "duration": 1.48844055524029,
+    "avg_hue": 136,
+    "avg_motion": 0.14942882863040474,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 429,
+    "duration": 1.5196884341377146,
+    "avg_hue": 138,
+    "avg_motion": 0.08558917667570398,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 430,
+    "duration": 1.572867059660155,
+    "avg_hue": 140,
+    "avg_motion": 0.038270776497970116,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 431,
+    "duration": 1.6470753619241378,
+    "avg_hue": 142,
+    "avg_motion": 0.009360063390436046,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 432,
+    "duration": 1.7412351753432604,
+    "avg_hue": 144,
+    "avg_motion": 9.616251672339704e-06,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 433,
+    "duration": 1.8541028528789,
+    "avg_hue": 146,
+    "avg_motion": 0.010592207902059225,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 434,
+    "duration": 1.9842824490758835,
+    "avg_hue": 148,
+    "avg_motion": 0.04068594380779483,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 435,
+    "duration": 2.13024033827067,
+    "avg_hue": 150,
+    "avg_motion": 0.08909108168458874,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 436,
+    "duration": 2.2903211202362024,
+    "avg_hue": 152,
+    "avg_motion": 0.15387786143654558,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 437,
+    "duration": 2.462764652884209,
+    "avg_hue": 154,
+    "avg_motion": 0.23246343860145802,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 438,
+    "duration": 2.645724040609065,
+    "avg_hue": 156,
+    "avg_motion": 0.3217148542088902,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 439,
+    "duration": 2.837284397535724,
+    "avg_hue": 158,
+    "avg_motion": 0.4180739359677025,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 440,
+    "duration": 3.035482197421553,
+    "avg_hue": 160,
+    "avg_motion": 0.5176991513668303,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 441,
+    "duration": 3.238325016331957,
+    "avg_hue": 162,
+    "avg_motion": 0.6166187574538715,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 442,
+    "duration": 3.4438114705179244,
+    "avg_hue": 164,
+    "avg_motion": 0.7108891416929969,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 443,
+    "duration": 3.649951150207522,
+    "avg_hue": 166,
+    "avg_motion": 0.7967520413519926,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 444,
+    "duration": 3.8547843502976713,
+    "avg_hue": 168,
+    "avg_motion": 0.8707843735775027,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 445,
+    "duration": 4.05640140119571,
+    "avg_hue": 170,
+    "avg_motion": 0.9300347029062266,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 446,
+    "duration": 4.252961407288005,
+    "avg_hue": 172,
+    "avg_motion": 0.9721409056830627,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 447,
+    "duration": 4.442710206662444,
+    "avg_hue": 174,
+    "avg_motion": 0.9954243404771002,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 448,
+    "duration": 4.623997373721997,
+    "avg_hue": 176,
+    "avg_motion": 0.998956770218228,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 449,
+    "duration": 4.79529209611534,
+    "avg_hue": 178,
+    "avg_motion": 0.9825973680798945,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 450,
+    "duration": 4.955197768881206,
+    "avg_hue": 180,
+    "avg_motion": 0.9469983318002789,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 451,
+    "duration": 5.102465161739351,
+    "avg_hue": 182,
+    "avg_motion": 0.8935788826165897,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 452,
+    "duration": 5.236004029932131,
+    "avg_hue": 184,
+    "avg_motion": 0.8244686853929621,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 453,
+    "duration": 5.354893054782428,
+    "avg_hue": 186,
+    "avg_motion": 0.7424229456028638,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 454,
+    "duration": 5.458388017026501,
+    "avg_hue": 188,
+    "avg_motion": 0.6507125679814219,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 455,
+    "duration": 5.545928123836482,
+    "avg_hue": 190,
+    "avg_motion": 0.5529937558755784,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 456,
+    "duration": 5.617140429086897,
+    "avg_hue": 192,
+    "avg_motion": 0.45316224995443594,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 457,
+    "duration": 5.671842305656112,
+    "avg_hue": 194,
+    "avg_motion": 0.35519801732254275,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 458,
+    "duration": 5.710041948194904,
+    "avg_hue": 196,
+    "avg_motion": 0.2630065827909197,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 459,
+    "duration": 5.731936904642832,
+    "avg_hue": 198,
+    "avg_motion": 0.1802633279274476,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 460,
+    "duration": 5.737910654630824,
+    "avg_hue": 200,
+    "avg_motion": 0.11026696519209767,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 461,
+    "duration": 5.728527272576114,
+    "avg_hue": 202,
+    "avg_motion": 0.055808028680822686,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 462,
+    "duration": 5.7045242325565955,
+    "avg_hue": 204,
+    "avg_motion": 0.01905762433722069,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 463,
+    "duration": 5.666803430752784,
+    "avg_hue": 206,
+    "avg_motion": 0.001480874809863919,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 464,
+    "duration": 5.616420519179764,
+    "avg_hue": 208,
+    "avg_motion": 0.0037785096357674797,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 465,
+    "duration": 5.554572661419112,
+    "avg_hue": 210,
+    "avg_motion": 0.025858929365026373,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 466,
+    "duration": 5.482584836931951,
+    "avg_hue": 212,
+    "avg_motion": 0.06684185734183185,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 467,
+    "duration": 5.401894835130108,
+    "avg_hue": 214,
+    "avg_motion": 0.1250934335568557,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 468,
+    "duration": 5.314037093556593,
+    "avg_hue": 216,
+    "avg_motion": 0.19829135148988364,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 469,
+    "duration": 5.220625546147839,
+    "avg_hue": 218,
+    "avg_motion": 0.28351744114231303,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 470,
+    "duration": 5.123335657501607,
+    "avg_hue": 220,
+    "avg_motion": 0.3773740072661729,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 471,
+    "duration": 5.023885827256779,
+    "avg_hue": 222,
+    "avg_motion": 0.4761192847516396,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 472,
+    "duration": 4.924018355022834,
+    "avg_hue": 224,
+    "avg_motion": 0.5758166109941038,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 473,
+    "duration": 4.825480160713481,
+    "avg_hue": 226,
+    "avg_motion": 0.6724913682093842,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 474,
+    "duration": 4.730003457597597,
+    "avg_hue": 228,
+    "avg_motion": 0.7622894389021454,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 475,
+    "duration": 4.639286575855703,
+    "avg_hue": 230,
+    "avg_motion": 0.8416308573680604,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 476,
+    "duration": 4.554975132917513,
+    "avg_hue": 232,
+    "avg_motion": 0.907352531629229,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 477,
+    "duration": 4.478643743370725,
+    "avg_hue": 234,
+    "avg_motion": 0.9568343459295883,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 478,
+    "duration": 4.411778455807547,
+    "avg_hue": 236,
+    "avg_motion": 0.9881036164818775,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 479,
+    "duration": 4.355760096668679,
+    "avg_hue": 238,
+    "avg_motion": 0.9999137361450664,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 480,
+    "duration": 4.31184869202666,
+    "avg_hue": 240,
+    "avg_motion": 0.9917938727171725,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 481,
+    "duration": 4.281169127413704,
+    "avg_hue": 242,
+    "avg_motion": 0.9640677395293539,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 482,
+    "duration": 4.264698193351418,
+    "avg_hue": 244,
+    "avg_motion": 0.9178406900169362,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 483,
+    "duration": 4.263253150305712,
+    "avg_hue": 246,
+    "avg_motion": 0.8549556507660889,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 484,
+    "duration": 4.277481931509444,
+    "avg_hue": 248,
+    "avg_motion": 0.7779196498465268,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 485,
+    "duration": 4.307855085620549,
+    "avg_hue": 250,
+    "avg_motion": 0.6898038695137608,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 486,
+    "duration": 4.354659543679663,
+    "avg_hue": 252,
+    "avg_motion": 0.5941212078642213,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 487,
+    "duration": 4.41799427647358,
+    "avg_hue": 254,
+    "avg_motion": 0.4946862306737821,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 488,
+    "duration": 4.497767889383321,
+    "avg_hue": 256,
+    "avg_motion": 0.39546309669781043,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 489,
+    "duration": 4.593698182288183,
+    "avg_hue": 258,
+    "avg_motion": 0.30040751917122255,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 490,
+    "duration": 4.705313682305565,
+    "avg_hue": 260,
+    "avg_motion": 0.21330906400478855,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 491,
+    "duration": 4.83195713726861,
+    "avg_hue": 262,
+    "avg_motion": 0.13764007175091264,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 492,
+    "duration": 4.9727909380785125,
+    "avg_hue": 264,
+    "avg_motion": 0.07641722634345,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 493,
+    "duration": 5.126804418614474,
+    "avg_hue": 266,
+    "avg_motion": 0.032081289428935456,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 494,
+    "duration": 5.292822962935321,
+    "avg_hue": 268,
+    "avg_motion": 0.006399794902011258,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 495,
+    "duration": 5.469518831253778,
+    "avg_hue": 270,
+    "avg_motion": 0.0003965829068231508,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 496,
+    "duration": 5.655423598789419,
+    "avg_hue": 272,
+    "avg_motion": 0.014310982561387575,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 497,
+    "duration": 5.84894208528349,
+    "avg_hue": 274,
+    "avg_motion": 0.047588270660905374,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 498,
+    "duration": 6.048367637852604,
+    "avg_hue": 276,
+    "avg_motion": 0.09890178674140387,
+    "avg_entropy": 5.0
+  },
+  {
+    "shot_number": 499,
+    "duration": 6.251898616118711,
+    "avg_hue": 278,
+    "avg_motion": 0.1662058228459174,
+    "avg_entropy": 5.0
+  }
+]
