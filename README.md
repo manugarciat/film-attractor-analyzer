@@ -83,7 +83,26 @@ Genera histogramas de todas las métricas extraídas para una inspección rápid
 ```sh
 python visualize.py --input "data/processed/mi_pelicula.parquet"
 ```
-Esto generará imágenes PNG en la carpeta `visualizations/`.
+
+### 3. Embeddings y TDA (`generate_embeddings.py`)
+Genera "Time-Delay Embeddings" o nubes de puntos multivariantes (ej. CIELAB) y realiza Análisis Topológico de Datos (TDA).
+
+```sh
+# Delay Embedding (Univariante)
+python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 3 --delay 2 --run-tda
+
+# Análisis Multivariante (ej. Color Lab)
+python generate_embeddings.py --input data/processed/film.parquet --columns avg_L avg_a avg_b --run-tda --tda-method alpha
+
+# Reducción PCA (High Dim -> 3D)
+python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca-dim 3
+```
+
+Salidas (`data/embeddings/`):
+*   `*_embedding.parquet`: Nube de puntos original.
+*   `*_pcaN.parquet`: Nube de puntos reducida por PCA (si se usa --pca-dim).
+*   `*_diagram.png`: Diagrama de persistencia (Barcode/Diagram).
+*   `*_persistence.parquet`: Intervalos de persistencia (Birth, Death) para análisis posterior.
 
 ## Tests
 

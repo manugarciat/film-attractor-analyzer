@@ -4,4 +4,7 @@
 *.pyc
 *.jpg
 *.png
-
+*.json
+film_attrctor.code-workspace
+repomix*.*
+.repomixignore
