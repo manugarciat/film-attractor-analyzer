@@ -5,15 +5,18 @@ description = "Add your description here"
 requires-python = ">=3.13"
 dependencies = [
     "duckdb>=1.4.2",
+    "fastapi>=0.126.0",
     "gudhi>=3.11.0",
     "matplotlib>=3.10.7",
     "numpy>=2.3.3",
     "opencv-python>=4.11.0.86",
     "polars>=1.34.0",
     "pyarrow>=21.0.0",
+    "pytest>=9.0.2",
     "ripser>=0.6.14",
     "scenedetect[opencv]>=0.6.7.1",
     "scikit-image>=0.25.2",
     "scikit-learn>=1.8.0",
     "seaborn>=0.13.2",
+    "uvicorn>=0.38.0",
 ]
