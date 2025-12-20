@@ -5,6 +5,7 @@ import numpy as np
 import sys
 from src.embedding import generate_embedding_parquet
 from src.tda import compute_rips_persistence, compute_alpha_persistence, save_persistence_parquet, plot_persistence
+from src.pca import compute_pca
 
 def main():
     parser = argparse.ArgumentParser(description="Generate delay embeddings and run TDA.")
@@ -80,14 +81,9 @@ def main():
     
     # 2.5 PCA Reduction (Optional)
     if args.pca_dim is not None:
-        if args.pca_dim >= point_cloud.shape[1]:
-            print(f"Warning: PCA target dimension ({args.pca_dim}) must be less than input dimension ({point_cloud.shape[1]}). Skipping PCA.")
-        else:
-            print(f"Applying PCA: Reducing from {point_cloud.shape[1]} to {args.pca_dim} dimensions...")
-            from sklearn.decomposition import PCA
-            pca = PCA(n_components=args.pca_dim)
-            point_cloud = pca.fit_transform(point_cloud)
-            print(f"Explained Variance Ratio: {pca.explained_variance_ratio_}")
+        point_cloud, variance = compute_pca(point_cloud, n_components=args.pca_dim)
+        if len(variance) > 0:
+            print(f"Explained Variance Ratio: {variance}")
             
             # Save reduced point cloud
             pca_filename = f"{os.path.splitext(emb_filename)[0]}_pca{args.pca_dim}.parquet"
