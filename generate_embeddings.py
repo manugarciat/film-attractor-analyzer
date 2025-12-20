@@ -12,8 +12,9 @@ def main():
     parser.add_argument("--input", required=True, help="Input film data Parquet file")
     parser.add_argument("--columns", nargs='+', help="Columns to use (e.g. avg_L avg_a avg_b). If provided, overrides --column and skips delay embedding.")
     parser.add_argument("--column", default="avg_hue", help="Single column to embed (only if --columns not provided)")
-    parser.add_argument("--dim", type=int, default=3, help="Embedding dimension")
-    parser.add_argument("--delay", type=int, default=1, help="Time delay (tau)")
+    parser.add_argument("--circular-var", help="Variable to treat as circular (0-360). Computes Cos/Sin and applies delay embedding on the pair.")
+    parser.add_argument("--dim", type=int, default=None, help="Embedding dimension (Default: 3 for univariate, 1 for multivariate)")
+    parser.add_argument("--delay", type=int, default=1, help="Time delay (tau). Only used if dim > 1.")
     parser.add_argument("--output-dir", default="data/embeddings", help="Output directory")
     parser.add_argument("--run-tda", action="store_true", help="Run Topological Data Analysis (Ripser)")
     parser.add_argument("--tda-method", choices=['ripser', 'alpha'], default='ripser', help="TDA Method")
@@ -41,26 +42,81 @@ def main():
     
     if args.columns and len(args.columns) > 1:
         # Multivariate Mode
-        print(f"Multivariate mode: Using columns {args.columns}")
+        print(f"Multivariate mode: Using features {args.columns}")
         missing = [c for c in args.columns if c not in df.columns]
         if missing:
             print(f"Error: Columns {missing} not in dataset.")
             sys.exit(1)
             
-        # Select columns and convert to numpy
+        # Select columns and convert to numpy (N, F)
         point_cloud = df.select(args.columns).to_numpy()
         point_cloud = np.nan_to_num(point_cloud, nan=0.0, posinf=0.0, neginf=0.0)
         
-        # We save this point cloud as if it were the embedding, for consistency
-        emb_filename = f"{base_name}_multivariate_{'_'.join(args.columns)}.parquet"
+        # Determine Dimension Strategy
+        # If --dim is NOT set, we assume purely spatial (dim=1)
+        # If --dim is SET (e.g. 5), we do Multivariate Delay Embedding (Takens on Vectors)
+        target_dim = args.dim if args.dim is not None else 1
+        
+        if target_dim > 1:
+            print(f"Applying Multivariate Delay Embedding (Dim={target_dim}, Delay={args.delay})...")
+            from src.embedding import time_delay_embedding
+            point_cloud = time_delay_embedding(point_cloud, target_dim, args.delay)
+            # Output shape: (N, Dim * F)
+            emb_filename = f"{base_name}_multivariate_d{target_dim}_t{args.delay}_{'_'.join(args.columns)}.parquet"
+        else:
+            # Just the features themselves (Spatial)
+            emb_filename = f"{base_name}_multivariate_{'_'.join(args.columns)}.parquet"
+            
         emb_path = os.path.join(args.output_dir, emb_filename)
         
         # Save raw point cloud
         pl.DataFrame(point_cloud, schema=[f"dim_{i}" for i in range(point_cloud.shape[1])]).write_parquet(emb_path)
-        print(f"Point cloud saved to {emb_path}")
+        print(f"Point cloud saved to {emb_path} (Shape: {point_cloud.shape})")
         
+    # 2.2 Circular Delay Embedding
+    elif args.circular_var:
+        target_dim = args.dim if args.dim is not None else 3
+        target_col = args.circular_var
+        if target_col not in df.columns:
+            print(f"Error: Column '{target_col}' not in dataset.")
+            sys.exit(1)
+            
+        print(f"Generating Circular Embedding for {target_col} (Cos/Sin) (dim={args.dim}, delay={args.delay})...")
+        
+        # 1. Get Series
+        series = df[target_col].to_numpy()
+        series = np.nan_to_num(series, nan=0.0)
+        
+        # 2. Transform to Circular Coordinates (Cos, Sin)
+        rads = np.deg2rad(series)
+        
+        # Stack (N, 2)
+        circular_series = np.stack([np.cos(rads), np.sin(rads)], axis=1)
+        
+        target_dim = args.dim if args.dim is not None else 3
+        # 3. Generate Multivariate Delay Embedding
+        from src.embedding import time_delay_embedding
+        embedding = time_delay_embedding(circular_series, target_dim, args.delay)
+        
+        # Save
+        emb_filename = f"{base_name}_{target_col}_circular_d{target_dim}_t{args.delay}.parquet"
+        emb_path = os.path.join(args.output_dir, emb_filename)
+        
+        # Schema: dim_0_cos, dim_0_sin, dim_1_cos...
+        col_names = []
+        for i in range(target_dim):
+            col_names.append(f"dim_{i}_cos")
+            col_names.append(f"dim_{i}_sin")
+            
+        pl.DataFrame(embedding, schema=col_names).write_parquet(emb_path)
+        print(f"Circular Embedding saved to {emb_path} (Shape: {embedding.shape})")
+        
+        # Load for TDA
+        point_cloud = embedding
+
     else:
-        # Delay Embedding Mode
+        target_dim = args.dim if args.dim is not None else 3
+        # 2.3 Delay Embedding Mode (Standard)
         target_col = args.columns[0] if args.columns else args.column
         if target_col not in df.columns:
             print(f"Error: Column '{target_col}' not in dataset.")
@@ -69,13 +125,13 @@ def main():
         series = df[target_col].to_numpy()
         series = np.nan_to_num(series, nan=0.0, posinf=0.0, neginf=0.0)
         
-        emb_filename = f"{base_name}_{target_col}_d{args.dim}_t{args.delay}.parquet"
+        emb_filename = f"{base_name}_{target_col}_d{target_dim}_t{args.delay}.parquet"
         emb_path = os.path.join(args.output_dir, emb_filename)
         
-        print(f"Generating embedding for {target_col} (dim={args.dim}, delay={args.delay})...")
-        generate_embedding_parquet(series, args.dim, args.delay, emb_path)
+        print(f"Generating embedding for {target_col} (dim={target_dim}, delay={args.delay})...")
+        generate_embedding_parquet(series, target_dim, args.delay, emb_path)
         
-        # Load back for TDA (or keep in memory, but this ensures consistency)
+        # Load back for TDA
         point_cloud = pl.read_parquet(emb_path).to_numpy()
     
     
