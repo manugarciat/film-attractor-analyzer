@@ -93,10 +93,14 @@ python generate_embeddings.py --input data/processed/film.parquet --column avg_h
 
 # Análisis Multivariante (ej. Color Lab)
 python generate_embeddings.py --input data/processed/film.parquet --columns avg_L avg_a avg_b --run-tda --tda-method alpha
+
+# Reducción PCA (High Dim -> 3D)
+python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca-dim 3
 ```
 
 Salidas (`data/embeddings/`):
-*   `*_embedding.parquet`: Nube de puntos 3D.
+*   `*_embedding.parquet`: Nube de puntos original.
+*   `*_pcaN.parquet`: Nube de puntos reducida por PCA (si se usa --pca-dim).
 *   `*_diagram.png`: Diagrama de persistencia (Barcode/Diagram).
 *   `*_persistence.parquet`: Intervalos de persistencia (Birth, Death) para análisis posterior.
 

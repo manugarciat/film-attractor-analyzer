@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--tda-method", choices=['ripser', 'alpha'], default='ripser', help="TDA Method")
     parser.add_argument("--tda-max-points", type=int, default=2000, help="Max points for TDA (subsampling) to avoid OOM")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for subsampling")
+    parser.add_argument("--pca-dim", type=int, default=None, help="Target dimension for PCA reduction (e.g., 3)")
     
     args = parser.parse_args()
     
@@ -76,6 +77,27 @@ def main():
         # Load back for TDA (or keep in memory, but this ensures consistency)
         point_cloud = pl.read_parquet(emb_path).to_numpy()
     
+    
+    # 2.5 PCA Reduction (Optional)
+    if args.pca_dim is not None:
+        if args.pca_dim >= point_cloud.shape[1]:
+            print(f"Warning: PCA target dimension ({args.pca_dim}) must be less than input dimension ({point_cloud.shape[1]}). Skipping PCA.")
+        else:
+            print(f"Applying PCA: Reducing from {point_cloud.shape[1]} to {args.pca_dim} dimensions...")
+            from sklearn.decomposition import PCA
+            pca = PCA(n_components=args.pca_dim)
+            point_cloud = pca.fit_transform(point_cloud)
+            print(f"Explained Variance Ratio: {pca.explained_variance_ratio_}")
+            
+            # Save reduced point cloud
+            pca_filename = f"{os.path.splitext(emb_filename)[0]}_pca{args.pca_dim}.parquet"
+            pca_path = os.path.join(args.output_dir, pca_filename)
+            pl.DataFrame(point_cloud, schema=[f"dim_{i}" for i in range(args.pca_dim)]).write_parquet(pca_path)
+            print(f"PCA Reduced point cloud saved to {pca_path}")
+            
+            # Update base filename for TDA to use the PCA version
+            emb_filename = pca_filename
+
     # 3. TDA (Optional)
     if args.run_tda:
         print(f"Running TDA ({args.tda_method})...")
