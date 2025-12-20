@@ -104,13 +104,36 @@ Salidas (`data/embeddings/`):
 *   `*_diagram.png`: Diagrama de persistencia (Barcode/Diagram).
 *   `*_persistence.parquet`: Intervalos de persistencia (Birth, Death) para análisis posterior.
 
+## 4. Automation & API
+
+### Using `just` (Recomendado)
+El proyecto incluye un `Justfile` para automatizar flujos comunes.
+
+```bash
+# Ver todos los comandos disponibles
+just --list
+
+# 1. Iniciar servidor API (Local)
+just serve
+
+# 2. Pipeline Completo: Video -> Parquet -> TDA (Multivariante + PCA)
+just full-analysis mulholland_drive.mp4
+```
+
+### API Local
+El servidor (`src/server.py`) expone los datos analizados via HTTP (útil para el frontend visualizador).
+
+*   **Listar Archivos**: `GET http://localhost:8000/files`
+    *   Devuelve JSON con metadatos ricos (film, dimensiones, método TDA, etc.).
+*   **Obtener Datos**: `GET http://localhost:8000/data/{filename}`
+    *   Ej: `http://localhost:8000/data/mulholland_drive_pca3.parquet`
+
 ## Tests
 
-El proyecto incluye una suite de tests para verificar los detectores.
+Para ejecutar los tests (asegúrate de tener `pytest` instalado):
 
 ```sh
-# Ejecutar todos los tests
-python -m unittest discover tests
+uv run pytest
 ```
 
 ## Hoja de Ruta (Roadmap)
@@ -120,7 +143,7 @@ python -m unittest discover tests
 *   [x] **Fase 3: Color Avanzado.** Implementación de espacio CIELAB para topología de color.
 *   [x] **Fase 4: Métricas Visuales.** Brillo, Contraste, Entropía y Movimiento.
 *   [ ] **Fase 5: Análisis Narrativo.** Integración con embeddings de texto (Sentence Transformers) para subtítulos.
-*   [ ] **Fase 6: API Server.** Exponer los resultados vía API para el visualizador 3D.
+*   [x] **Fase 6: API Server.** Exponer los resultados vía API para el visualizador 3D.
 
 ## Inspiración y Fundamento Teórico
 
