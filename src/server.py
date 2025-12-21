@@ -88,12 +88,12 @@ def parse_filename(filename: str) -> FileMetadata:
             film_name = prefix # This might include the column name, e.g. "mulholland_drive_avg_hue"
             variables = [] # Hard to separate strictly without a known film list
         else:
-            # Fallback
-            file_type = "unknown"
+            # Fallback (Likely a raw metrics file)
+            file_type = "metrics"
             film_name = base_str
             dimension = None
             delay = None
-            variables = []
+            variables = ["avg_hue", "avg_brightness", "avg_entropy", "avg_motion"] # Generic defaults known to exist
 
     return FileMetadata(
         filename=filename,
@@ -112,26 +112,44 @@ def health_check():
 
 @app.get("/files", response_model=List[FileMetadata])
 def list_files():
-    """List available Parquet files with metadata."""
-    if not os.path.exists(EMBEDDINGS_DIR):
-        return []
-        
-    files = [f for f in os.listdir(EMBEDDINGS_DIR) if f.endswith(".parquet")]
+    """List available Parquet files with metadata from both embeddings and processed dirs."""
     metadata_list = []
     
-    for f in files:
-        try:
-            meta = parse_filename(f)
-            metadata_list.append(meta)
-        except Exception as e:
-            print(f"Error parsing {f}: {e}")
+    # 1. Scan Embeddings
+    if os.path.exists(EMBEDDINGS_DIR):
+        files = [f for f in os.listdir(EMBEDDINGS_DIR) if f.endswith(".parquet")]
+        for f in files:
+            try:
+                meta = parse_filename(f)
+                metadata_list.append(meta)
+            except Exception as e:
+                print(f"Error parsing embedding {f}: {e}")
+
+    # 2. Scan Processed (Raw Metrics)
+    if os.path.exists(PROCESSED_DIR):
+        files = [f for f in os.listdir(PROCESSED_DIR) if f.endswith(".parquet")]
+        for f in files:
+            try:
+                # Raw files don't have complex suffixes usually
+                meta = parse_filename(f)
+                # Force type if parse_filename didn't catch it specialized
+                if meta.type == "unknown" or meta.type == "metrics":
+                    meta.type = "metrics"
+                metadata_list.append(meta)
+            except Exception as e:
+                print(f"Error parsing processed {f}: {e}")
             
     return metadata_list
 
 @app.get("/data/{filename}")
 def get_data(filename: str, limit: Optional[int] = None, columns: Optional[List[str]] = Query(None)):
-    """Get contents of a Parquet file as JSON."""
+    """Get contents of a Parquet file as JSON. Checks both directories."""
+    # Check Embeddings first
     file_path = os.path.join(EMBEDDINGS_DIR, filename)
+    if not os.path.exists(file_path):
+        # Check Processed
+        file_path = os.path.join(PROCESSED_DIR, filename)
+    
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="File not found")
         
