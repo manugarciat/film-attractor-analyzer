@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles # [NEW]
 import polars as pl
 import os
 import re
@@ -20,6 +21,9 @@ app.add_middleware(
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 EMBEDDINGS_DIR = os.path.join(DATA_DIR, "embeddings")
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
+
+# Serve processed files (images, etc) at /static
+app.mount("/static", StaticFiles(directory=PROCESSED_DIR), name="static")
 
 class FileMetadata(BaseModel):
     filename: str
