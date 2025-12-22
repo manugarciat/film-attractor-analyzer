@@ -41,18 +41,19 @@ def preprocess_video(video_filename: str, apply_crop: bool = False):
     filters.append("scale='min(640,iw)':-2")
     vf_string = ",".join(filters)
 
-    base_name, extension = os.path.splitext(video_filename)
-    output_filename = f"{base_name}_processed{extension}"
+    base_name, _ = os.path.splitext(video_filename)
+    output_filename = f"{base_name}_processed.mp4"
     output_path = os.path.join(DATA_RAW_DIR, output_filename)
 
     print(
-        f"Paso 2: Procesando video (crop + resize) en '{output_path}'...")
+        f"Paso 2: Procesando video (crop + resize + re-encoding to mp4) en '{output_path}'...")
 
     crop_command = [
         "ffmpeg",
         "-i", input_path,
         "-vf", vf_string,
-        "-c:a", "copy",
+        "-c:v", "libx264",
+        "-c:a", "aac",
         output_path
     ]
 
