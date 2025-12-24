@@ -88,6 +88,10 @@ class TestDetectors(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertIn('avg_brightness', results[0])
         self.assertIn('avg_hue', results[0])
+        self.assertIn('avg_saturation', results[0])
+        self.assertIn('dominant_color', results[0])
+        self.assertIn('color_palette', results[0])
+        self.assertIn('avg_darkness', results[0])
         # Verify NO structure keys are returned
         self.assertNotIn('edge_density', results[0])
         self.assertNotIn('straightness', results[0])

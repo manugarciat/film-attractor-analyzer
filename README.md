@@ -211,6 +211,10 @@ El archivo Parquet generado por `src/main.py` contiene un registro por cada plan
     *   `color_dynamic_range`: Suma de las desviaciones estándar de 'a' y 'b' (Variedad cromática).
 *   **HSV**:
     *   `avg_hue`: Promedio circular del Matiz (0-360, aprox).
+    *   `avg_saturation`: Saturación promedio (0-255).
+    *   `dominant_color`: Color hexadecimal más frecuente.
+    *   `color_palette`: Lista de 5 colores dominantes (hex).
+    *   `avg_darkness`: Porcentaje del plano en oscuridad profunda (Low Key).
 
 ### Movimiento (`motion_detector`)
 *   `avg_motion`: Magnitud promedio del flujo óptico (Farneback), normalizada por la diagonal del frame. Indica intensidad de acción.

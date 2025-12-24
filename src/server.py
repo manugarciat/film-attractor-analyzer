@@ -97,7 +97,7 @@ def parse_filename(filename: str) -> FileMetadata:
             film_name = base_str
             dimension = None
             delay = None
-            variables = ["avg_hue", "avg_brightness", "avg_entropy", "avg_motion"] # Generic defaults known to exist
+            variables = ["avg_hue", "avg_brightness", "avg_entropy", "avg_motion", "avg_saturation"] # Generic defaults known to exist
 
     return FileMetadata(
         filename=filename,
