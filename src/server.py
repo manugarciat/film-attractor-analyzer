@@ -22,8 +22,15 @@ DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 EMBEDDINGS_DIR = os.path.join(DATA_DIR, "embeddings")
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
 
+# Custom StaticFiles to handle CORS
+class CORSStaticFiles(StaticFiles):
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        return response
+
 # Serve processed files (images, etc) at /static
-app.mount("/static", StaticFiles(directory=PROCESSED_DIR), name="static")
+app.mount("/static", CORSStaticFiles(directory=PROCESSED_DIR), name="static")
 
 class FileMetadata(BaseModel):
     filename: str
