@@ -374,3 +374,23 @@ El exportador valida el hash del video y la coincidencia de la grilla de tiempo 
   anterior tras normalizar cada espectro a suma uno.
 - Se omiten centroides en silencio o con menos de 50 ms. El flujo requiere dos espectros
   consecutivos válidos. El Parquet se conserva separado del catálogo de planos.
+
+### Similitud visual de keyframes
+
+Desde la raíz del analizador, con los JPG referenciados por el Parquet disponibles, usar una carpeta nueva por corrida. El segundo paso usa un Python CUDA independiente con torch, transformers, Pillow, numpy y safetensors. Se probó con torch 2.11, CUDA 13 y transformers 5.7. No requiere descargar pesos ni modificar el entorno de uv.
+
+```powershell
+$film = 'data/processed/mulholland_drive_v2.parquet'
+$run = 'data/representations/md_clip_h_02'
+$gpu = 'D:/ComfyUI_windows_portable'
+uv run python src/neighbors.py prepare $film $run
+& "$gpu/python_embeded/python.exe" src/clip_worker.py $run "$gpu/ComfyUI/models/clip_vision/clip_vision_h.safetensors" --batch 24
+uv run python src/neighbors.py publish $film $run
+```
+
+- prepare congela el orden y las rutas en frames.csv. Cada shot_number debe ser único dentro de la película.
+- clip_worker espera CLIP Vision ViT-H/14 con proyección de 1024 dimensiones. Recorta al centro en RGB a 224 × 224 con interpolación bicúbica, por lo que puede perder información lateral. Calcula en FP16 y normaliza en FP32. Guarda vectors.npy y manifest.json con configuración, versiones, parámetros de normalización y SHA-256 de pesos y entradas.
+- publish comprueba dimensiones, normas, identificadores y hashes de los JPG. Genera embeddings.parquet en la carpeta de corrida con shot_number, keyframe_sha256, model_sha256 y embedding. El catálogo base no cambia.
+- La búsqueda exacta calcula el producto escalar de vectores unitarios por bloques. Excluye únicamente el propio plano y resuelve empates según el orden de entrada. Publica hasta 20 pares [shot_number, coseno] por plano en un archivo .neighbors.json junto al Parquet de entrada. Publicar otra corrida reemplaza ese índice. Regenerarlo si cambian los keyframes o la segmentación.
+
+Se compara una imagen fija por plano. La similitud puede venir de encuadres repetidos o negros. No incorpora movimiento, diálogos ni audio.
