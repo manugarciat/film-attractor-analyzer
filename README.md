@@ -394,3 +394,9 @@ uv run python src/neighbors.py publish $film $run
 - La búsqueda exacta calcula el producto escalar de vectores unitarios por bloques. Excluye únicamente el propio plano y resuelve empates según el orden de entrada. Publica hasta 20 pares [shot_number, coseno] por plano en un archivo .neighbors.json junto al Parquet de entrada. Publicar otra corrida reemplaza ese índice. Regenerarlo si cambian los keyframes o la segmentación.
 
 Se compara una imagen fija por plano. La similitud puede venir de encuadres repetidos o negros. No incorpora movimiento, diálogos ni audio.
+
+### Matriz de autosimilitud
+
+El mismo comando publish escribe además <nombre>.similarity.bin en processed, accesible por /static/. Si ya existen vectors.npy y manifest.json alcanza con repetir publish. Usar el Parquet en orden cronológico y regenerar al cambiar la segmentación. No requiere GPU. El cálculo se hace en bloques de 256 filas y el archivo crece cuadráticamente.
+
+El archivo comienza con la longitud de cabecera (uint32 little-endian). Sigue JSON UTF-8 con espacios hasta un múltiplo de cuatro bytes, incluidos en la longitud. Contiene version 1, ids en orden de filas, model y sha256 de pesos. El resto son N × N float32 little-endian en orden por filas. Cada celda es el producto escalar de los vectores normalizados limitado a [-1, 1]. La diagonal se guarda y el visor la oculta. Cada publicación sustituye la matriz activa para ese nombre de película.

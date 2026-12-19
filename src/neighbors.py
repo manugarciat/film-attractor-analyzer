@@ -21,6 +21,21 @@ def nearest(matrix, k=20):
             yield [(int(j), round(float(row[j].clip(-1, 1)), 6)) for j in order]
 
 
+def publish_matrix(dest, ids, matrix, meta):
+    """Row-major little-endian float32, with a length-prefixed JSON header."""
+    header = json.dumps(dict(version=1, ids=ids, model=meta["model"],
+                             sha256=meta["sha256"])).encode()
+    header += b" " * (-len(header) % 4)
+    temp = dest.with_suffix(".bin.tmp")
+    with temp.open("wb") as stream:
+        stream.write(len(header).to_bytes(4, "little"))
+        stream.write(header)
+        for start in range(0, len(ids), 256):
+            block = matrix[start:start + 256] @ matrix.T
+            np.clip(block, -1, 1).astype("<f4", copy=False).tofile(stream)
+    temp.replace(dest)
+
+
 def run(action, film, folder):
     frames = pl.read_parquet(film, columns=["shot_number", "keyframe_path"])
     ids = frames["shot_number"].to_list()
@@ -50,6 +65,7 @@ def run(action, film, folder):
     temp.write_text(json.dumps(dict(model=meta["model"], sha256=meta["sha256"],
                                     neighbors=rows), separators=(",", ":")), encoding="utf8")
     temp.replace(dest)
+    publish_matrix(film.with_suffix(".similarity.bin"), ids, matrix, meta)
     print(dest, len(rows), rows[ids[0]][:3])
 
 
