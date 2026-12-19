@@ -7,6 +7,7 @@ import numpy as np
 import polars as pl
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
 from sklearn.metrics import silhouette_score
 from threadpoolctl import threadpool_limits
 
@@ -31,17 +32,29 @@ def project(x, rows, model, k):
     coords = pca.fit_transform(x)
     fit = KMeans(n_clusters=k, n_init=10, random_state=42).fit(x)
     neighbors = list(nearest(x, 10))
-    projected = coords @ coords.T
-    d = np.diag(projected)
-    distances = d[:, None] + d[None, :] - 2*projected
-    np.fill_diagonal(distances, np.inf)
-    orders = distances.argsort(axis=1)[:, :10]
-    overlap = []
+    perplexity = min(30, len(x)-1)
+    nonlinear = TSNE(n_components=3, perplexity=perplexity, init="pca",
+                     random_state=42, learning_rate="auto").fit_transform(x)
+
+    def recall(points):
+        projected = points @ points.T
+        d = np.diag(projected)
+        distances = d[:, None] + d[None, :] - 2*projected
+        np.fill_diagonal(distances, np.inf)
+        orders = distances.argsort(axis=1)[:, :10]
+        return float(np.mean([len(set(order) & {j for j, _ in hits}) / len(hits)
+                              for order, hits in zip(orders, neighbors)]))
+
     for i, hits in enumerate(neighbors):
-        overlap.append(len(set(orders[i]) & {j for j, _ in hits}) / 10)
-        rows[i].update(xyz=coords[i].tolist(), group=int(fit.labels_[i]), hits=hits)
+        rows[i].update(xyz=coords[i].tolist(), tsne=nonlinear[i].tolist(),
+                       group=int(fit.labels_[i]), hits=hits)
+    for label in np.unique(fit.labels_):
+        indices = np.flatnonzero(fit.labels_ == label)
+        for i, hits in zip(indices, nearest(x[indices], 10)):
+            rows[i]["local"] = [(int(indices[j]), score) for j, score in hits]
     return dict(model=model, rows=rows, variance=pca.explained_variance_ratio_.tolist(),
-                k=k, silhouette=float(silhouette_score(x, fit.labels_)), recall=float(np.mean(overlap)))
+                k=k, silhouette=float(silhouette_score(x, fit.labels_)), recall=recall(coords),
+                tsneRecall=recall(nonlinear), perplexity=perplexity)
 
 
 def publish(film, visual, dialogue, k):
@@ -77,7 +90,7 @@ def publish(film, visual, dialogue, k):
     pl.DataFrame({key: [r[key] for r in windows] for key in ("start", "end", "anchor", "shot", "cues", "text")}).with_columns(
         pl.Series("embedding", y)).write_parquet(dialogue / "embeddings.parquet")
     for view in [image, text]:
-        print(view["model"], sum(view["variance"]), view["recall"], view["silhouette"])
+        print(view["model"], sum(view["variance"]), view["recall"], view["tsneRecall"], view["silhouette"])
     dest = film.with_suffix(".maps.json")
     temp = dest.with_suffix(".json.tmp")
     temp.write_text(json.dumps(dict(image=image, text=text, duration=float(ends[-1])),

@@ -29,3 +29,8 @@ def test_projection_keeps_high_dimensional_neighbors():
     for i, row in enumerate(result["rows"]):
         assert len(row["xyz"]) == 3
         assert [j for j, _ in row["hits"]] == np.argsort(-(x @ x[i]))[1:11].tolist()
+        assert len(row["tsne"]) == 3
+        same = [j for j in np.argsort(-(x @ x[i])) if j != i and
+                result["rows"][j]["group"] == row["group"]]
+        assert [j for j, _ in row["local"]] == same[:10]
+    assert 0 <= result["tsneRecall"] <= 1
