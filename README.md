@@ -95,12 +95,12 @@ python generate_embeddings.py --input data/processed/film.parquet --column avg_h
 python generate_embeddings.py --input data/processed/film.parquet --columns avg_L avg_a avg_b --run-tda --tda-method alpha
 
 # Reducción PCA (High Dim -> 3D)
-python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca-dim 3
+python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca
 ```
 
 Salidas (`data/embeddings/`):
 *   `*_embedding.parquet`: Nube de puntos original.
-*   `*_pcaN.parquet`: Nube de puntos reducida por PCA (si se usa --pca-dim).
+*   `*_pca3.parquet`: Nube de puntos reducida por PCA (si se usa --pca).
 *   `*_diagram.png`: Diagrama de persistencia (Barcode/Diagram).
 *   `*_persistence.parquet`: Intervalos de persistencia (Birth, Death) para análisis posterior.
 
@@ -146,8 +146,8 @@ just analyze-color data/processed/film.parquet
 #### 4. Reducción PCA
 Toma una dimensionalidad alta (ej. 10 dims de Hue con delay) y la reduce a 3D para visualización, conservando la topología global.
 ```bash
-# Sintaxis: just pca [input] [col] [dim_origen] [dim_destino]
-just pca data/processed/film.parquet avg_hue 10 3
+# Sintaxis: just pca [input] [col] [dim_origen]
+just pca data/processed/film.parquet avg_hue 10
 ```
 
 #### 5. Embedding Circular (Corrección de Hue)
@@ -211,6 +211,10 @@ El archivo Parquet generado por `src/main.py` contiene un registro por cada plan
     *   `color_dynamic_range`: Suma de las desviaciones estándar de 'a' y 'b' (Variedad cromática).
 *   **HSV**:
     *   `avg_hue`: Promedio circular del Matiz (0-360, aprox).
+    *   `avg_saturation`: Saturación promedio (0-255).
+    *   `dominant_color`: Color hexadecimal más frecuente.
+    *   `color_palette`: Lista de 5 colores dominantes (hex).
+    *   `avg_darkness`: Porcentaje del plano en oscuridad profunda (Low Key).
 
 ### Movimiento (`motion_detector`)
 *   `avg_motion`: Magnitud promedio del flujo óptico (Farneback), normalizada por la diagonal del frame. Indica intensidad de acción.

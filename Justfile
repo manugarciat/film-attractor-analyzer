@@ -22,7 +22,7 @@ circular input circular_var="avg_hue" dim="3" delay="1":
 
 # Analyze Video (Raw -> Parquet)
 analyze-video video_name:
-    uv run python src/main.py --video {{video_name}}
+    uv run python src/main.py --video {{video_name}} --save-keyframes
 
 # Full Cycle: Analyze Video -> Multivariate TDA (Lab) -> PCA (Optional)
 full-analysis video_name:
@@ -38,8 +38,8 @@ full-analysis video_name:
     uv run python generate_embeddings.py --input $PARQUET_FILE --columns avg_L avg_a avg_b --run-tda --tda-method alpha
     
     echo "--- Step 3: Running PCA Reduction (High Dim -> 3D) ---"
-    uv run python generate_embeddings.py --input $PARQUET_FILE --column avg_hue --dim 10 --pca-dim 3 --run-tda
+    uv run python generate_embeddings.py --input $PARQUET_FILE --column avg_hue --dim 10 --pca --run-tda
 
 # Generate PCA Reduced Embedding
-pca input column="avg_hue" dim="10" pca_dim="3":
-    uv run python generate_embeddings.py --input {{input}} --column {{column}} --dim {{dim}} --delay 2 --pca-dim {{pca_dim}} --run-tda
+pca input column="avg_hue" dim="10":
+    uv run python generate_embeddings.py --input {{input}} --column {{column}} --dim {{dim}} --delay 2 --pca --run-tda

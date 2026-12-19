@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles # [NEW]
 import polars as pl
 import os
 import re
@@ -20,6 +21,16 @@ app.add_middleware(
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 EMBEDDINGS_DIR = os.path.join(DATA_DIR, "embeddings")
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
+
+# Custom StaticFiles to handle CORS
+class CORSStaticFiles(StaticFiles):
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        return response
+
+# Serve processed files (images, etc) at /static
+app.mount("/static", CORSStaticFiles(directory=PROCESSED_DIR), name="static")
 
 class FileMetadata(BaseModel):
     filename: str
@@ -93,7 +104,7 @@ def parse_filename(filename: str) -> FileMetadata:
             film_name = base_str
             dimension = None
             delay = None
-            variables = ["avg_hue", "avg_brightness", "avg_entropy", "avg_motion"] # Generic defaults known to exist
+            variables = ["avg_hue", "avg_brightness", "avg_entropy", "avg_motion", "avg_saturation"] # Generic defaults known to exist
 
     return FileMetadata(
         filename=filename,

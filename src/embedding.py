@@ -64,9 +64,6 @@ def generate_embedding_parquet(
     embedding = time_delay_embedding(series, dimension, delay)
     
     # Create column names
-    embedding = time_delay_embedding(series, dimension, delay)
-    
-    # Create column names
     if embedding.shape[1] == dimension:
         # Univariate case
         col_names = [f"dim_{i}" for i in range(dimension)]

@@ -3,9 +3,50 @@ import os
 import polars as pl
 import numpy as np
 import sys
-from src.embedding import generate_embedding_parquet
+from src.embedding import generate_embedding_parquet, time_delay_embedding
 from src.tda import compute_rips_persistence, compute_alpha_persistence, save_persistence_parquet, plot_persistence
 from src.pca import compute_pca
+
+
+# 3. TDA Execution Helper
+def run_tda_on_point_cloud(point_cloud, method, base_filename, info_str, args):
+    """
+    Runs TDA on a given point cloud and saves results.
+    """
+    print(f"Running TDA ({method}) on {base_filename}...")
+    
+    # Subsampling if too large
+    if len(point_cloud) > args.tda_max_points:
+        print(f"Subsampling point cloud from {len(point_cloud)} to {args.tda_max_points} points (seed={args.seed})...")
+        np.random.seed(args.seed)
+        indices = np.random.choice(len(point_cloud), args.tda_max_points, replace=False)
+        point_cloud = point_cloud[indices]
+
+    if method == 'ripser':
+        diagrams = compute_rips_persistence(point_cloud, max_dimension=2)
+        
+        # Save Diagram Plot
+        plot_path = os.path.join(args.output_dir, f"{base_filename}_rips_diagram.png")
+        plot_persistence(diagrams, plot_path, method='ripser', info_title=info_str)
+        print(f"Diagram saved to {plot_path}")
+        
+        # Save Persistence Parquet
+        pers_path = os.path.join(args.output_dir, f"{base_filename}_rips_persistence.parquet")
+        save_persistence_parquet(diagrams, pers_path, method='ripser')
+        
+    elif method == 'alpha':
+        try:
+            persistence = compute_alpha_persistence(point_cloud)
+            
+            # Save Diagram Plot
+            plot_path = os.path.join(args.output_dir, f"{base_filename}_alpha_diagram.png")
+            plot_persistence(persistence, plot_path, method='gudhi', info_title=info_str)
+            print(f"Diagram saved to {plot_path}")
+            
+            pers_path = os.path.join(args.output_dir, f"{base_filename}_alpha_persistence.parquet")
+            save_persistence_parquet(persistence, pers_path, method='gudhi')
+        except Exception as e:
+            print(f"Error running Alpha Complex: {e}")
 
 def main():
     parser = argparse.ArgumentParser(description="Generate delay embeddings and run TDA.")
@@ -20,7 +61,7 @@ def main():
     parser.add_argument("--tda-method", choices=['ripser', 'alpha'], default='ripser', help="TDA Method")
     parser.add_argument("--tda-max-points", type=int, default=2000, help="Max points for TDA (subsampling) to avoid OOM")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for subsampling")
-    parser.add_argument("--pca-dim", type=int, default=None, help="Target dimension for PCA reduction (e.g., 3)")
+    parser.add_argument("--pca", action="store_true", help="Run PCA reduction (forces dim=3) and compute Alpha topology on it")
     
     args = parser.parse_args()
     
@@ -59,7 +100,6 @@ def main():
         
         if target_dim > 1:
             print(f"Applying Multivariate Delay Embedding (Dim={target_dim}, Delay={args.delay})...")
-            from src.embedding import time_delay_embedding
             point_cloud = time_delay_embedding(point_cloud, target_dim, args.delay)
             # Output shape: (N, Dim * F)
             emb_filename = f"{base_name}_multivariate_d{target_dim}_t{args.delay}_{'_'.join(args.columns)}.parquet"
@@ -95,7 +135,6 @@ def main():
         
         target_dim = args.dim if args.dim is not None else 3
         # 3. Generate Multivariate Delay Embedding
-        from src.embedding import time_delay_embedding
         embedding = time_delay_embedding(circular_series, target_dim, args.delay)
         
         # Save
@@ -135,71 +174,42 @@ def main():
         point_cloud = pl.read_parquet(emb_path).to_numpy()
     
     
-    # 2.5 PCA Reduction (Optional)
-    if args.pca_dim is not None:
-        point_cloud, variance = compute_pca(point_cloud, n_components=args.pca_dim)
+    # --- Execution Logic ---
+
+    # 1. TDA on ORIGINAL Point Cloud
+    if args.run_tda:
+        # Info for Title
+        if args.columns and len(args.columns) > 1:
+            info_str = f"Cols: {', '.join(args.columns)}"
+        else:
+            col = args.columns[0] if args.columns else args.column
+            info_str = f"Var: {col} | Dim: {target_dim} | Delay: {args.delay}"
+            
+        run_tda_on_point_cloud(point_cloud, args.tda_method, os.path.splitext(emb_filename)[0], info_str, args)
+        
+    # 2. PCA Path (Optional or Forced)
+    if args.pca:
+        # FORCE PCA Dim = 3
+        forced_pca_dim = 3
+        print(f"PCA requested. Forcing target dimension to {forced_pca_dim}.")
+        
+        pca_cloud, variance = compute_pca(point_cloud, n_components=forced_pca_dim)
         if len(variance) > 0:
             print(f"Explained Variance Ratio: {variance}")
             
             # Save reduced point cloud
-            pca_filename = f"{os.path.splitext(emb_filename)[0]}_pca{args.pca_dim}.parquet"
+            pca_filename = f"{os.path.splitext(emb_filename)[0]}_pca{forced_pca_dim}.parquet"
             pca_path = os.path.join(args.output_dir, pca_filename)
-            pl.DataFrame(point_cloud, schema=[f"dim_{i}" for i in range(args.pca_dim)]).write_parquet(pca_path)
+            pl.DataFrame(pca_cloud, schema=[f"dim_{i}" for i in range(forced_pca_dim)]).write_parquet(pca_path)
             print(f"PCA Reduced point cloud saved to {pca_path}")
             
-            # Update base filename for TDA to use the PCA version
-            emb_filename = pca_filename
+            # 3. TDA on PCA Point Cloud (Forced Alpha)
+            if args.run_tda:
+                print("Running TDA on PCA result (Forced method: Alpha)...")
+                pca_base_name = os.path.splitext(pca_filename)[0]
+                pca_info_str = f"PCA (dim={forced_pca_dim}) | {info_str}"
+                run_tda_on_point_cloud(pca_cloud, 'alpha', pca_base_name, pca_info_str, args)
 
-    # 3. TDA (Optional)
-    if args.run_tda:
-        print(f"Running TDA ({args.tda_method})...")
-        
-        # Subsampling if too large
-        if len(point_cloud) > args.tda_max_points:
-            print(f"Subsampling point cloud from {len(point_cloud)} to {args.tda_max_points} points (seed={args.seed})...")
-            np.random.seed(args.seed)
-            indices = np.random.choice(len(point_cloud), args.tda_max_points, replace=False)
-            point_cloud = point_cloud[indices]
-            
-        diagram_filename_base = os.path.splitext(emb_filename)[0]
-        
-        if args.tda_method == 'ripser':
-            diagrams = compute_rips_persistence(point_cloud, max_dimension=2)
-            
-            # Info for Title
-            if args.columns and len(args.columns) > 1:
-                info_str = f"Cols: {', '.join(args.columns)}"
-            else:
-                col = args.columns[0] if args.columns else args.column
-                info_str = f"Var: {col} | Dim: {args.dim} | Delay: {args.delay}"
-
-            # Save Diagram Plot
-            plot_path = os.path.join(args.output_dir, f"{diagram_filename_base}_rips_diagram.png")
-            plot_persistence(diagrams, plot_path, method='ripser', info_title=info_str)
-            print(f"Diagram saved to {plot_path}")
-            
-            # Save Persistence Parquet
-            pers_path = os.path.join(args.output_dir, f"{diagram_filename_base}_rips_persistence.parquet")
-            save_persistence_parquet(diagrams, pers_path, method='ripser')
-            
-        elif args.tda_method == 'alpha':
-            persistence = compute_alpha_persistence(point_cloud)
-            
-            # Info for Title
-            if args.columns and len(args.columns) > 1:
-                info_str = f"Cols: {', '.join(args.columns)}"
-            else:
-                col = args.columns[0] if args.columns else args.column
-                info_str = f"Var: {col} | Dim: {args.dim} | Delay: {args.delay}"
-
-            # Save Diagram Plot
-            plot_path = os.path.join(args.output_dir, f"{diagram_filename_base}_alpha_diagram.png")
-            plot_persistence(persistence, plot_path, method='gudhi', info_title=info_str)
-            print(f"Diagram saved to {plot_path}")
-            
-            pers_path = os.path.join(args.output_dir, f"{diagram_filename_base}_alpha_persistence.parquet")
-            save_persistence_parquet(persistence, pers_path, method='gudhi')
-            
     print("Done.")
 
 if __name__ == "__main__":
