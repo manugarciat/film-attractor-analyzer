@@ -147,6 +147,10 @@ def list_files():
                 # Force type if parse_filename didn't catch it specialized
                 if meta.type == "unknown" or meta.type == "metrics":
                     meta.type = "metrics"
+                    schema = pl.read_parquet_schema(os.path.join(PROCESSED_DIR, f))
+                    meta.variables = [name for name, dtype in schema.items()
+                                      if dtype.is_numeric() and name not in
+                                      {"shot_number", "fps", "width", "hz"}]
                 metadata_list.append(meta)
             except Exception as e:
                 print(f"Error parsing processed {f}: {e}")

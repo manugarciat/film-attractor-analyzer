@@ -311,3 +311,39 @@ diferencia absoluta media de gris 0–255 respecto al fotograma inmediatamente a
 video, no de la muestra anterior. Es nula al inicio y puede incluir cortes. No es flujo óptico.
 Cada fila conserva fps, hz, width, method y video_sha256. Las muestras no garantizan cobertura
 de planos breves. Usar los tiempos de corte originales para alinear otras anotaciones.
+
+## Extracción visual v2
+
+Desde la raíz, proporcionar el proxy CFR y su lista completa de cortes en Parquet.
+El comando requiere dos rutas de salida nuevas. Conserva los JPG existentes por referencia.
+
+```powershell
+uv run python -m src.visual data/raw/piloto.mp4 data/processed/piloto.parquet data/temporal/piloto_v2.parquet data/processed/piloto_v2.parquet --hz 2 --width 160
+```
+
+La pasada es secuencial. Usa un reloj de muestras a partir del fotograma cero y redondea
+los tiempos al fotograma más cercano. Para análisis temporales uniformes filtrar on_grid.
+Si el reloj no cubre ningún par interno en un plano, añade el último fotograma cuando
+falta. Cada fila tiene frame, time_us, shot_number, on_grid, method, fps, width, hz y hash
+del video. Verificar que el corte pertenece al mismo montaje. Se comprueba la duración
+en fotogramas y la continuidad aunque no se verifica la identidad del montaje original.
+
+El segundo Parquet tiene una fila por plano. sample_count incluye las muestras adicionales.
+Los promedios usan las observaciones disponibles. motion_pairs cuenta los pares válidos.
+No se recalculan rostros ni paletas. La API enumera las columnas numéricas desde el esquema.
+
+| Campos | Interpretación por muestra |
+|---|---|
+| avg_L, avg_a, avg_b | Media de LAB OpenCV de 8 bits, L* reescalado a 0–100 y a*, b* centrados |
+| L_p05_bin, L_p95_bin | Límites inferiores de los intervalos que contienen los percentiles 5 y 95 de L*, 64 intervalos |
+| entropy_L_bits | Entropía de Shannon del histograma anterior, de 0 a 6 bits |
+| chroma_lab | Media espacial de la magnitud de a*, b* por píxel |
+| avg_brightness, avg_contrast, avg_darkness | Media, desviación estándar y fracción inferior a 30 en gris de 8 bits |
+| avg_saturation, hue_x, hue_y | Saturación HSV 0–255 y media del vector de matiz ponderado por saturación 0–1 |
+| edge_density, edge_x, edge_y | Fracción de bordes Canny 50/150 y centroide relativo desde arriba a la izquierda. Centro nulo sin bordes |
+| avg_motion | Magnitud media Farnebäck en porcentaje de diagonal desde el fotograma inmediatamente anterior. Nula en el inicio del plano |
+
+Por plano, avg_hue es el ángulo de las componentes medias en grados. Si hue_strength
+(módulo del vector medio) no supera 1e-6, el ángulo es nulo. No imputar los nulos con cero.
+Un plano de un solo fotograma carece de flujo interno. El flujo incluye movimiento de cámara
+y objetos. Depende de FPS, resolución y parámetros. No mezclar valores con el extractor anterior.
