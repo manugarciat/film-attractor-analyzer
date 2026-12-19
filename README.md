@@ -3,7 +3,7 @@
 > Un conjunto de herramientas en Python para extraer los "atractores extraños" del estilo cinematográfico a través del análisis del ritmo, color, movimiento y narrativa de una película.
 
 ![Status](https://img.shields.io/badge/Status-Active_Development-brightgreen)
-![Python](https://img.shields.io/badge/Python-3.11+-blue)
+![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Acerca del Proyecto
@@ -37,7 +37,7 @@ A diferencia de los histogramas tradicionales, este proyecto utiliza el espacio 
 
 ### Prerrequisitos
 
-*   **Python 3.11+**
+*   **Python 3.13**
 *   **Git**
 *   **`uv`:** Un gestor de paquetes de Python extremadamente rápido. (`pip install uv`)
 *   **FFmpeg:** Requerido por las librerías de video.
@@ -54,10 +54,60 @@ A diferencia de los histogramas tradicionales, este proyecto utiliza el espacio 
 
 2.  **Configura el entorno con `uv`:**
     ```sh
-    uv venv           # Crea el entorno virtual
-    source .venv/bin/activate  # Activa el entorno
-    uv sync           # Instala todas las dependencias
+    uv sync --frozen --python 3.13
     ```
+
+## Catálogo DuckDB
+
+El [manual del catálogo](docs/catalog.md) documenta el registro explícito de Parquet y SRT,
+la reconstrucción desde manifiestos y las consultas de solapamiento. Es independiente de la API.
+
+## Preparación del video
+
+Desde data/raw como directorio de entradas, ejecutar en la raíz del repositorio
+`uv run python preprocess.py --video original.mp4`. La salida original_processed.mp4 usa H.264
+y AAC, limita el ancho a 640 sin ampliar y conserva la proporción con altura par.
+Se sobrescribe una salida existente. --crop añade una pasada completa y usa la última
+propuesta de cropdetect. Revisar el encuadre antes de comparar métricas entre videos.
+
+El color LAB se calcula a 320 píxeles de ancho. Hough usa longitudes fijas en píxeles.
+Mantener la escala y el paso de muestreo al comparar resultados. La métrica avg_motion
+actual incluye la transición desde el fotograma anterior al inicio de cada plano salvo
+el primero. Considerarla una mezcla de cambio de plano y movimiento interno.
+
+## Ejecución local en Windows
+
+Desde la raíz del repositorio, con FFmpeg en PATH y uv instalado, usá Python 3.13.
+La versión de GUDHI fijada en uv.lock tiene wheel de Windows para CPython 3.13.
+El Justfile usa zsh. En PowerShell se puede ejecutar cada etapa directamente.
+
+```powershell
+uv sync --frozen --python 3.13
+New-Item -ItemType Directory -Force data/raw | Out-Null
+# Copiar el archivo piloto.mp4 en data/raw antes de continuar.
+uv run python src/main.py --video piloto.mp4 --save-keyframes
+uv run python generate_embeddings.py --input data/processed/piloto.parquet --columns avg_L avg_a avg_b --dim 3 --delay 2
+uv run uvicorn src.server:app --host 127.0.0.1 --port 8000
+```
+
+El servidor lee archivos Parquet locales. Al arrancar crea data/processed si falta.
+Verificá /health y /files. Si /files devuelve una lista vacía, comprobá que se creó el Parquet.
+La API publica el contenido de data/processed en /static. Reservá ese directorio para resultados.
+
+### Contrato de análisis
+
+- El argumento --video es relativo a data/raw. El detector AdaptiveDetector usa umbral 3.0 por defecto.
+- Cada fila corresponde a un plano numerado desde cero. start_time, end_time y duration están en segundos.
+- El muestreo visual usa --frame-step 15 por defecto. La extracción de keyframes y el análisis de rostros requieren --save-keyframes.
+- La salida predeterminada es data/processed/<nombre>.parquet. --output cambia el archivo de métricas.
+  Los JPG siguen en data/processed/<nombre>_keyframes. Repetir el nombre puede sobrescribir resultados.
+- Los SRT junto al video no se importan automáticamente. El servidor solo enumera Parquet.
+- Para N planos, F columnas, dimensión m y retardo t en planos, el embedding multivariado tiene
+  N − (m − 1)t filas y F × m componentes. La fila i empieza en el plano i. Sin --dim se usa m = 1
+  en el caso multivariado. El generador no estandariza las columnas antes de apilarlas.
+- Los nombres de archivo se usan para inferir metadatos. Las variables con guiones bajos pueden
+  aparecer separadas en /files. Consultá los campos reales con /data/piloto.parquet?limit=1.
+  Para elegir columnas repetí el parámetro columns, por ejemplo ?columns=duration&columns=avg_L.
 
 ## Uso
 
@@ -66,10 +116,10 @@ Este es el script principal. Procesa un video y genera un archivo Parquet.
 
 ```sh
 # Ejecución básica
-python src/main.py --video "mi_pelicula.mp4"
+uv run python src/main.py --video "mi_pelicula.mp4"
 
 # Opciones avanzadas
-python src/main.py --video "mi_pelicula.mp4" --frame-step 10 --save-keyframes
+uv run python src/main.py --video "mi_pelicula.mp4" --frame-step 10 --save-keyframes
 ```
 
 *   `--video`: Nombre del archivo en `data/raw/` (o ruta absoluta).
@@ -81,7 +131,7 @@ python src/main.py --video "mi_pelicula.mp4" --frame-step 10 --save-keyframes
 Genera histogramas de todas las métricas extraídas para una inspección rápida.
 
 ```sh
-python visualize.py --input "data/processed/mi_pelicula.parquet"
+uv run python visualize.py --input "data/processed/mi_pelicula.parquet"
 ```
 
 ### 3. Embeddings y TDA (`generate_embeddings.py`)
@@ -89,13 +139,13 @@ Genera "Time-Delay Embeddings" o nubes de puntos multivariantes (ej. CIELAB) y r
 
 ```sh
 # Delay Embedding (Univariante)
-python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 3 --delay 2 --run-tda
+uv run python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 3 --delay 2 --run-tda
 
 # Análisis Multivariante (ej. Color Lab)
-python generate_embeddings.py --input data/processed/film.parquet --columns avg_L avg_a avg_b --run-tda --tda-method alpha
+uv run python generate_embeddings.py --input data/processed/film.parquet --columns avg_L avg_a avg_b --run-tda --tda-method alpha
 
 # Reducción PCA (High Dim -> 3D)
-python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca
+uv run python generate_embeddings.py --input data/processed/film.parquet --column avg_hue --dim 10 --delay 2 --pca
 ```
 
 Salidas (`data/embeddings/`):
@@ -106,7 +156,7 @@ Salidas (`data/embeddings/`):
 
 ## 4. Automation & API
 
-### Using `just` (Recomendado)
+### Recetas opcionales con just y zsh
 El proyecto incluye un `Justfile` para automatizar flujos comunes.
 
 ```bash
@@ -228,15 +278,6 @@ El archivo Parquet generado por `src/main.py` contiene un registro por cada plan
 *   `shot_size_category`: Clasificación (Close-up, Medium Shot, Long Shot, Non-Human).
 *   `detection_type`: Tipo de detección ('frontal', 'profile', 'none').
 
-## Hoja de Ruta (Roadmap)
-
-*   [x] **Fase 1: Infraestructura.** Configuración de proyecto con `uv`, Polars y estructura modular.
-*   [x] **Fase 2: Pipeline Base.** Detección de cortes y generación de Parquet.
-*   [x] **Fase 3: Color Avanzado.** Implementación de espacio CIELAB para topología de color.
-*   [x] **Fase 4: Métricas Visuales.** Brillo, Contraste, Entropía y Movimiento.
-*   [ ] **Fase 5: Análisis Narrativo.** Integración con embeddings de texto (Sentence Transformers) para subtítulos.
-*   [x] **Fase 6: API Server.** Exponer los resultados vía API para el visualizador 3D.
-
 ## Inspiración y Fundamento Teórico
 
 Este proyecto se basa en una combinación de ideas del arte, la ciencia de datos y la teoría matemática:
@@ -249,4 +290,24 @@ Este proyecto se basa en una combinación de ideas del arte, la ciencia de datos
 
 *   **Teoría del Caos:** El concepto de "atractores extraños" como una forma de visualizar la "firma" única de un sistema dinámico (en nuestro caso, el estilo de un film).
 
-*   **Teorema de Takens:** La base matemática que nos permite reconstruir estos atractores a partir de series de datos temporales (nuestros "tokens").
+*   **Teorema de Takens:** inspira la representación con retardos. La implementación no verifica las hipótesis del teorema ni demuestra que exista un atractor extraño.
+
+## Señales visuales independientes del montaje
+
+```powershell
+uv run python -m src.signals data/raw/piloto.mp4 data/temporal/piloto_signals.parquet --hz 2 --width 160
+```
+
+Usar proxies con FPS constantes y origen cero. El lector secuencial asigna cada muestra al
+fotograma más cercano al reloj solicitado y registra el índice frame y time_us del fotograma
+real. No usa PTS variables. Si el conteo del contenedor difiere del decodificado, verifica
+con ffprobe la duración del stream de video y admite un fotograma de diferencia con aviso.
+Se rechazan salidas preexistentes. No requiere catálogo ni modifica los datos por plano.
+
+cfr-v1 reduce a width con INTER_AREA y altura proporcional. L, a y b son medias de canales
+OpenCV LAB de 8 bits reescalados, distintas de avg_L, avg_a y avg_b del extractor por plano.
+edge_density es la fracción de píxeles con borde Canny (50, 150). prev_frame_mae mide la
+diferencia absoluta media de gris 0–255 respecto al fotograma inmediatamente anterior del
+video, no de la muestra anterior. Es nula al inicio y puede incluir cortes. No es flujo óptico.
+Cada fila conserva fps, hz, width, method y video_sha256. Las muestras no garantizan cobertura
+de planos breves. Usar los tiempos de corte originales para alinear otras anotaciones.
