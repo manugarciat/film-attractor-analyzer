@@ -356,3 +356,21 @@ Con el mismo par de salidas de visual-v2, ejecutar desde la raíz del analizador
 
 El comando valida la procedencia y los intervalos y escribe o reemplaza piloto_v2.signals.json
 junto a las métricas. El archivo se sirve desde /static y no contiene video ni subtítulos.
+
+### Audio estéreo a 2 Hz
+
+    uv run python -m src.audio data/raw/mulholland_drive.mp4 data/temporal/md_audio_v1.parquet
+    uv run python -m src.publish_signals data/temporal/md_v2.parquet data/processed/mulholland_drive_v2.parquet --audio data/temporal/md_audio_v1.parquet
+
+audio-v1 requiere FFmpeg y ffprobe, primera pista estéreo con inicio alineado al video.
+Decodificación a 24 kHz y bloques consecutivos de 500 ms. El último puede ser parcial.
+time_us es el inicio del bloque y end_us el final exclusivo. Un bloque puede atravesar cortes.
+El exportador valida el hash del video y la coincidencia de la grilla de tiempo con visual-v2.
+
+- audio_rms y audio_peak usan ambos canales, sin sumarlos. audio_dbfs usa 20 log10(RMS)
+  con piso de −120 dBFS. Es nivel eléctrico digital, no sonoridad percibida.
+- centroid_hz usa magnitudes FFT promediadas entre canales y ventanas Hann completas
+  de 50 ms sin solapar. spectral_flux suma los aumentos de magnitud respecto al bloque
+  anterior tras normalizar cada espectro a suma uno.
+- Se omiten centroides en silencio o con menos de 50 ms. El flujo requiere dos espectros
+  consecutivos válidos. El Parquet se conserva separado del catálogo de planos.
