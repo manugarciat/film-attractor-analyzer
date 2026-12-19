@@ -9,3 +9,6 @@
 film_attrctor.code-workspace
 repomix*.*
 .repomixignore
+
+/data/
+/.venv/

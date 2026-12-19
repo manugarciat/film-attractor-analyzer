@@ -22,6 +22,7 @@ DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 EMBEDDINGS_DIR = os.path.join(DATA_DIR, "embeddings")
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
 
+os.makedirs(PROCESSED_DIR, exist_ok=True)
 # Custom StaticFiles to handle CORS
 class CORSStaticFiles(StaticFiles):
     async def get_response(self, path: str, scope):

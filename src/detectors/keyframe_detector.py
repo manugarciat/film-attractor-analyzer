@@ -43,7 +43,7 @@ def extract_shot_keyframes(video_path: str, shots: List[Tuple[float, float]], ou
 
             # Guardar el frame como una imagen
             cv2.imwrite(output_path, frame)
-            keyframe_paths.append(output_path)
+            keyframe_paths.append(output_path.replace("\\", "/"))
         else:
             # Si no se puede leer el frame, añadir una ruta vacía
             keyframe_paths.append("")

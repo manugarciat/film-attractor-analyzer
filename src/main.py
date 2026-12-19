@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import polars as pl
 from detectors import rhythm_detector, color_detector, keyframe_detector, motion_detector, shot_size_detector, structure_detector
 from film import Film
 
@@ -57,6 +58,7 @@ def main():
         print(f"Error: El archivo de video no se encuentra en la ruta esperada: {video_path}", file=sys.stderr)
         sys.exit(1)
 
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     # --- Pipeline de Análisis ---
     print(f"Iniciando análisis completo para: {video_filename}")
 
@@ -98,7 +100,8 @@ def main():
     analyzed_film.save_parquet(output_path)
 
     print("\nResumen de los primeros 5 planos:")
-    print(analyzed_film.shots_df.head(5))
+    with pl.Config(tbl_formatting="ASCII_FULL"):
+        print(analyzed_film.shots_df.head(5))
 
 
 if __name__ == "__main__":
