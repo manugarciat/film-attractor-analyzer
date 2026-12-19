@@ -26,3 +26,15 @@ def test_short_shots_and_cuts(tmp_path):
     assert d["avg_L"][1] == pytest.approx(100)
     with pytest.raises(ValueError):
         extract(video, cuts.head(2))
+
+def test_signal_export(tmp_path):
+    from src.publish_signals import publish
+    meta = dict(method="visual-v2", video_sha256="x", fps=24, width=160, hz=2)
+    s, m = tmp_path / "signal.parquet", tmp_path / "test.parquet"
+    pl.DataFrame([dict(meta, shot_number=0, time_us=0, on_grid=True, avg_L=10,
+                       edge_density=0, avg_motion=None, chroma_lab=1, entropy_L_bits=1)]).write_parquet(s)
+    pl.DataFrame([dict(meta, shot_number=0, start_time=0., end_time=1.)]).write_parquet(m)
+    assert pl.read_json(publish(s, m))["avg_L"][0] == 10
+    pl.DataFrame([dict(meta, shot_number=0, start_time=.5, end_time=1.)]).write_parquet(m)
+    with pytest.raises(ValueError, match="timing"):
+        publish(s, m)

@@ -347,3 +347,12 @@ Por plano, avg_hue es el ángulo de las componentes medias en grados. Si hue_str
 (módulo del vector medio) no supera 1e-6, el ángulo es nulo. No imputar los nulos con cero.
 Un plano de un solo fotograma carece de flujo interno. El flujo incluye movimiento de cámara
 y objetos. Depende de FPS, resolución y parámetros. No mezclar valores con el extractor anterior.
+
+### Publicar señales en Frames
+
+Con el mismo par de salidas de visual-v2, ejecutar desde la raíz del analizador.
+
+    uv run python -m src.publish_signals data/temporal/piloto_v2.parquet data/processed/piloto_v2.parquet
+
+El comando valida la procedencia y los intervalos y escribe o reemplaza piloto_v2.signals.json
+junto a las métricas. El archivo se sirve desde /static y no contiene video ni subtítulos.
