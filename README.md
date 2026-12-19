@@ -400,3 +400,21 @@ Se compara una imagen fija por plano. La similitud puede venir de encuadres repe
 El mismo comando publish escribe además <nombre>.similarity.bin en processed, accesible por /static/. Si ya existen vectors.npy y manifest.json alcanza con repetir publish. Usar el Parquet en orden cronológico y regenerar al cambiar la segmentación. No requiere GPU. El cálculo se hace en bloques de 256 filas y el archivo crece cuadráticamente.
 
 El archivo comienza con la longitud de cabecera (uint32 little-endian). Sigue JSON UTF-8 con espacios hasta un múltiplo de cuatro bytes, incluidos en la longitud. Contiene version 1, ids en orden de filas, model y sha256 de pesos. El resto son N × N float32 little-endian en orden por filas. Cada celda es el producto escalar de los vectores normalizados limitado a [-1, 1]. La diagonal se guarda y el visor la oculta. Cada publicación sustituye la matriz activa para ese nombre de película.
+
+### Mapas de imagen y diálogo
+
+Partir de una corrida visual publicada con neighbors.py. El segundo paso utiliza el entorno CUDA de ComfyUI ya equipado con torch, gguf y transformers 5.7. Requiere el modelo qwen3-embedding:0.6b Q8_0 en la ubicación predeterminada de Ollama bajo el directorio personal. Se comprueba el SHA-256 del GGUF y se cargan los pesos y el tokenizador localmente. No se usa el servidor de Ollama. Elegir una carpeta de diálogo nueva por corrida, ya que estos comandos reemplazan salidas.
+
+```powershell
+$film = 'data/processed/mulholland_drive_v2.parquet'
+$text = 'data/representations/md_qwen'
+uv run python -m src.dialogue data/subtitles/mulholland_drive.es.utf8.srt $text
+& 'D:/ComfyUI_windows_portable/python_embeded/python.exe' src/qwen_worker.py $text
+uv run python -m src.maps $film data/representations/md_clip_h $text --k 8
+```
+
+- dialogue lee el SRT UTF-8 con offset cero, elimina etiquetas y asigna cada entrada por su punto medio a una única ventana de 20 segundos desde el inicio. Omite ventanas vacías. windows.json conserva texto, índices de entradas, start y end en segundos y anchor (punto medio de la primera entrada). source.json identifica el archivo y la configuración. Verificar que el SRT corresponda a la edición.
+- qwen_worker reconstruye Qwen3 en BF16 desde el GGUF, añade EOS y normaliza en FP32 la última representación válida. Guarda vectors.npy y manifest.json con hashes, versiones y parámetros. Este adaptador es específico para 0.6B y no fue cotejado numéricamente con el servidor de Ollama.
+- maps valida los keyframes, el modelo visual y las ventanas. Asocia anchor al plano que lo contiene. Escribe embeddings.parquet de diálogo con start, end, anchor, shot, cues, text y embedding. Publica <nombre>.maps.json en processed con ambos mapas y el texto de los subtítulos. Mantener el servicio privado. Los artefactos se almacenan fuera del catálogo DuckDB.
+- Cada mapa ajusta PCA centrado con SVD completa. K-means (semilla 42, diez inicializaciones), silueta euclídea y diez vecinos por coseno usan los vectores unitarios originales. hits referencia índices de rows del mismo mapa. recall mide la fracción media recuperada por los diez vecinos euclídeos en PCA 3D. Usar al menos 11 muestras por modalidad.
+- image.signature divide el tiempo desde cero hasta el último corte en 64 partes iguales. Cada vector medio pondera los keyframes por segundos de solapamiento del plano. El producto de los promedios sin renormalizar equivale al promedio ponderado de cosenos entre pares. La diagonal refleja la coherencia de cada intervalo. Mantener modelo y preprocesamiento constantes al comparar obras.
