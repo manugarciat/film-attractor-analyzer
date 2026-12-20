@@ -534,3 +534,46 @@ La posición es uno más el número de textos con mayor similitud. Como control
 se desplazan circularmente los audios 37 posiciones entre las ventanas con
 texto. La prueba mide recuperación entre idiomas dentro de una película.
 Los intervalos solapados, la traducción y el sincronismo afectan el resultado.
+
+## V-JEPA 2 y persistencia local de video
+
+Experimento para la edición de Mulholland Drive del piloto Gemma. Usar el
+mismo entorno de inferencia y guardar config.json, video_preprocessor_config.json
+y model.safetensors de facebook/vjepa2-vitl-fpc64-256 en
+data/models/vjepa2-vitl-fpc64-256. Revisión probada
+b3c1679b7c34d3255ef3547f27c7b226aefab26f.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.jepa_contexts
+.\data\gemma-env\Scripts\python.exe src/jepa_worker.py
+.\.venv\Scripts\python.exe -m src.jepa_publish
+```
+
+El primer paso decodifica una vez el MP4. Cada plano fija el centro de
+una ventana de cuatro segundos, desplazada hacia dentro en los extremos
+del film. Se toma el frame más próximo al centro de cada uno de 16
+intervalos iguales. El recorte cuadrado central RGB a 256 px pierde
+información lateral. En data/representations/md_jepa, contexts.json registra
+frames, huellas de entrada y si todas las muestras pertenecen al mismo
+plano. frames.npy es una caché regenerable de 4,08 GB que solo requiere
+el segundo paso. Repetir las etapas en orden al cambiar el material.
+
+El encoder ViT-L procesa 16 frames por clip en BF16, sin predictor ni
+audio. Se promedian los tokens finales en float32 y se normaliza cada
+vector de 1024 componentes. vectors.npy sigue el orden del Parquet.
+controls.npz compara 64 ventanas internas y 64 con otros planos (semilla
+42). Contiene índices, vectores originales, invertidos y permutados. La
+prueba mide sensibilidad al orden, sin clasificar acciones.
+
+El publicador guarda los 60 vecinos por coseno más próximos, sin el propio
+plano, con marca de solapamiento para el filtro de la interfaz.
+Para H1 usa Ripser sobre distancias euclídeas de vectores unitarios
+(Vietoris-Rips, coeficientes módulo 2). Cada ventana de 48 planos avanza 12
+planos, ajustando la última al final. Se publica cada intervalo finito y su
+máxima persistencia (muerte menos nacimiento, cero si no hay ciclos).
+La referencia usa 256 subconjuntos aleatorios de 48 planos distintos,
+semilla 42. Su percentil 95 es descriptivo. Las ventanas se solapan y no
+se corrige por comparaciones múltiples. Dentro de la ventana la homología
+ignora la permutación de los planos. La curva depende del orden al definir
+qué planos entran en cada ventana. El resultado se sirve en
+mulholland_drive_v2.jepa.json y es independiente del Atlas CLIP.
