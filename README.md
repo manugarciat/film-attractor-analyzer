@@ -577,3 +577,21 @@ se corrige por comparaciones múltiples. Dentro de la ventana la homología
 ignora la permutación de los planos. La curva depende del orden al definir
 qué planos entran en cada ventana. El resultado se sirve en
 mulholland_drive_v2.jepa.json y es independiente del Atlas CLIP.
+
+### Publicar ciclos y comparaciones
+
+Ejecutar `uv run python -m src.explore` desde este repositorio después de
+publicar atlas.json, los embeddings CLIP de las obras y el perfil V-JEPA 2
+de Mulholland Drive. Esta versión requiere además los vectores locales de
+md_jepa y md_gemma2 en el mismo orden de planos que el perfil.
+
+- data/processed/comparisons.json divide cada duración en 128 tramos.
+  Promedia vectores unitarios ponderando el solapamiento temporal. El producto
+  de las medias sin renormalizar da la similitud coseno media entre tramos.
+- data/processed/mulholland_drive_v2.cycles.json guarda por inicio de ventana
+  las coordenadas PCA locales y recorridos con índices relativos. En el punto
+  medio de cada intervalo H1 se busca por anchura en una doble cubierta del
+  grafo de Rips un recorrido cerrado mínimo en cantidad de aristas con evaluación
+  impar del cociclo de Ripser sobre F2. Es una elección entre varias posibles
+  y puede combinar clases. La proyección 3D sólo sirve para visualizar.
+  Los 48 puntos se comparan en 1024 dimensiones sin embedding de retardo.
