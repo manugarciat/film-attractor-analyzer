@@ -499,3 +499,38 @@ relative y residual usan vectores centrados por película y sin renormalizar.
 Las distancias euclídeas al centro ordenan las miniaturas. Los números de grupo
 son locales a cada partición y pueden cambiar al regenerar el Atlas. Solo se
 comparan imágenes, sin audio, texto ni información de orden temporal.
+
+## Piloto de EmbeddingGemma 2 en Mulholland Drive
+
+Desde la raíz del analizador, con FFmpeg disponible y los archivos originales
+mulholland_drive.mp4 y mulholland_drive.srt (CP1252 en castellano) en data/raw.
+El worker usa un entorno separado con Transformers 5.27.1, PyTorch 2.11 CUDA,
+NumPy, Pillow y SciPy. Colocar los pesos y archivos de procesamiento de
+google/embeddinggemma-2 en data/models/embeddinggemma-2.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.gemma_contexts
+.\data\gemma-env\Scripts\python.exe src/gemma_worker.py
+.\.venv\Scripts\python.exe -m src.gemma_publish
+```
+
+Ejecutar las tres etapas en orden al cambiar entradas. Es un experimento local
+específico de esta edición. Se reemplazan los resultados en
+data/representations/md_gemma2 y el índice .gemma.json junto a las métricas.
+El audio PCM mono a 16 kHz y los JPEG son intermediarios regenerables.
+
+Cada plano aporta un centro temporal limitado para que entren cuatro segundos.
+La ventana puede cruzar cortes. Se toman tres imágenes en orden, a -4/3, 0
+y +4/3 segundos respecto al centro. Se comparan imagen central, audio, ambos,
+tres imágenes con audio y la misma secuencia con todos los subtítulos que se
+solapan con la ventana. Sin texto se reutiliza el vector de la secuencia.
+Son imágenes ordenadas, sin estimación explícita de movimiento. Se usan 70
+tokens visuales máximos por imagen, media con máscara y normalización L2
+en float32. Cada búsqueda compara cosenos entre planos de la misma modalidad.
+
+Para auditar la voz, se comparan los embeddings de audio sin imágenes con
+los textos únicos de las ventanas subtituladas, sin marcas temporales.
+La posición es uno más el número de textos con mayor similitud. Como control
+se desplazan circularmente los audios 37 posiciones entre las ventanas con
+texto. La prueba mide recuperación entre idiomas dentro de una película.
+Los intervalos solapados, la traducción y el sincronismo afectan el resultado.
