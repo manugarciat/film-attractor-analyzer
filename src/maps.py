@@ -1,11 +1,11 @@
-"""Publish two independent embedding maps and a time-normalized visual signature."""
+"""Publish visual, dialogue and fused embedding maps and a time-normalized visual signature."""
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 import polars as pl
-from sklearn.cluster import KMeans
+from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 from sklearn.metrics import silhouette_score
@@ -25,12 +25,26 @@ def signature(x, starts, ends, size=64):
     return means @ means.T
 
 
+def fuse(x, starts, ends, windows, y):
+    """Average unit CLIP vectors by overlap, then combine two unit blocks equally."""
+    left = np.array([w["start"] for w in windows])[:, None]
+    right = np.array([w["end"] for w in windows])[:, None]
+    weights = np.maximum(0, np.minimum(right, ends) - np.maximum(left, starts))
+    visual = weights @ x
+    norm = np.linalg.norm(visual, axis=1, keepdims=True)
+    if np.any(norm < 1e-8):
+        raise ValueError("Window without a visual representation")
+    visual = (visual / norm).astype(np.float32)
+    return visual, np.concatenate([visual, y], axis=1) * np.float32(2**-0.5)
+
+
 def project(x, rows, model, k):
     if len(rows) != len(x) or not 1 < k < len(rows):
         raise ValueError("Invalid row count or k")
     pca = PCA(n_components=3, svd_solver="full")
     coords = pca.fit_transform(x)
     fit = KMeans(n_clusters=k, n_init=10, random_state=42).fit(x)
+    density = HDBSCAN(min_cluster_size=8, min_samples=4, copy=True).fit_predict(x)
     neighbors = list(nearest(x, 10))
     perplexity = min(30, len(x)-1)
     nonlinear = TSNE(n_components=3, perplexity=perplexity, init="pca",
@@ -47,12 +61,12 @@ def project(x, rows, model, k):
 
     for i, hits in enumerate(neighbors):
         rows[i].update(xyz=coords[i].tolist(), tsne=nonlinear[i].tolist(),
-                       group=int(fit.labels_[i]), hits=hits)
+                       group=int(fit.labels_[i]), density=int(density[i]), hits=hits)
     for label in np.unique(fit.labels_):
         indices = np.flatnonzero(fit.labels_ == label)
         for i, hits in zip(indices, nearest(x[indices], 10)):
             rows[i]["local"] = [(int(indices[j]), score) for j, score in hits]
-    return dict(model=model, rows=rows, variance=pca.explained_variance_ratio_.tolist(),
+    return dict(model=model, rows=rows, dimensions=x.shape[1], variance=pca.explained_variance_ratio_.tolist(),
                 k=k, silhouette=float(silhouette_score(x, fit.labels_)), recall=recall(coords),
                 tsneRecall=recall(nonlinear), perplexity=perplexity)
 
@@ -89,11 +103,22 @@ def publish(film, visual, dialogue, k):
     text["source"] = json.loads((dialogue / "source.json").read_text())
     pl.DataFrame({key: [r[key] for r in windows] for key in ("start", "end", "anchor", "shot", "cues", "text")}).with_columns(
         pl.Series("embedding", y)).write_parquet(dialogue / "embeddings.parquet")
-    for view in [image, text]:
+    visual_means, combined = fuse(x, starts, ends, windows, y)
+    aligned = [{key: w[key] for key in ("start", "end", "anchor", "shot", "cues", "text")}
+               for w in windows]
+    mixed = project(combined, aligned, "CLIP + Qwen", k)
+    mixed["source"] = dict(image=meta["sha256"], text=text_meta["sha256"],
+                           windows=text_meta["inputs_sha256"], visual_weight=0.5)
+    for i, row in enumerate(aligned):
+        row["scores"] = {j: [float(visual_means[i] @ visual_means[j]), float(y[i] @ y[j])]
+                         for j, _ in row["hits"] + row["local"]}
+    for view in [image, text, mixed]:
+        labels = np.array([r["density"] for r in view["rows"]])
+        print("HDBSCAN", labels.max()+1, "unassigned", (labels < 0).sum())
         print(view["model"], sum(view["variance"]), view["recall"], view["tsneRecall"], view["silhouette"])
     dest = film.with_suffix(".maps.json")
     temp = dest.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(dict(image=image, text=text, duration=float(ends[-1])),
+    temp.write_text(json.dumps(dict(image=image, text=text, mixed=mixed, duration=float(ends[-1])),
                                allow_nan=False, separators=(",", ":")), encoding="utf8")
     temp.replace(dest)
 

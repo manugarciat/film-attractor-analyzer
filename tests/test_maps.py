@@ -34,3 +34,13 @@ def test_projection_keeps_high_dimensional_neighbors():
                 result["rows"][j]["group"] == row["group"]]
         assert [j for j, _ in row["local"]] == same[:10]
     assert 0 <= result["tsneRecall"] <= 1
+
+
+def test_fusion_uses_duration_and_equal_cosine_weights():
+    from src.maps import fuse
+    x = np.eye(2)
+    windows = [dict(start=0, end=4), dict(start=4, end=6)]
+    v, joint = fuse(x, np.array([0,3]), np.array([3,6]), windows, x)
+    np.testing.assert_allclose(v[0], np.array([3,1])/np.sqrt(10))
+    np.testing.assert_allclose(joint @ joint.T, (v @ v.T + x @ x.T)/2, atol=1e-6)
+    np.testing.assert_allclose(np.linalg.norm(joint,axis=1),1,atol=1e-6)
