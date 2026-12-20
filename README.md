@@ -610,3 +610,33 @@ conteo H1 completo y hasta doce barras por persistencia decreciente con
 recorridos y PCA para visualización. El perfil de 48 planos conserva
 su referencia aleatoria original. Los diagramas se calculan por separado
 y el procedimiento no establece correspondencias entre clases.
+
+### TDA comparada
+
+Ejecutar `uv run python -m src.experiments` después de src.explore con las
+mismas entradas. Publica data/processed/experiments.json. Se requieren 264
+planos como mínimo. Se eligen 256 índices equiespaciados por posición de
+plano redondeando entre 0 y N−9, inclusive, en las tres condiciones.
+Para τ cero se usa el vector original. Con τ de 1 o 4 planos se concatenan
+los vectores unitarios en i, i+τ, i+2τ y se divide por √3. Rips H1 usa
+distancia euclídea en ese espacio, sin reducción previa. Se conservan
+hasta ocho barras y representantes más persistentes por condición.
+
+El control mantiene fija la primera columna. En 24 repeticiones se permutan
+independientemente las filas de las otras dos (semilla 421). Se resume
+el máximo H1 de cada repetición. Se preservan las marginales por columna,
+pero se rompe la coherencia de las ternas. No equivale a reordenar una
+película entera ni a recalcular los embeddings contextuales. Es exploratorio,
+sin corrección por comparaciones múltiples. El muestreo excluye planos y
+no sustituye el cálculo global exacto.
+
+### Render de una receta
+
+Desde este repositorio con ffmpeg en PATH, usar
+`uv run python -m src.render_montage montaje.json salida.mp4`.
+La versión 1 resuelve film contra data/processed y el MP4 homónimo sin
+_v2 en data/raw. Se necesita una pista de audio. clips es una lista ordenada
+de hasta 128 entradas con shot, start y end en segundos absolutos. Se
+validan contra el plano antes de concatenar audio y video con cortes
+directos. rule, order y seconds documentan el origen. Para reproducir se
+usan los cortes explícitos. La salida H.264/AAC no sobrescribe archivos.
