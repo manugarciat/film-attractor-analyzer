@@ -458,3 +458,44 @@ Cada entrada asocia las palabras de una ventana con el keyframe del plano que co
 ### Extensión de HDBSCAN visual
 
 El campo extended preserva las asignaciones density y agrega grupos entre los elementos con etiqueta -1. Solo admite tríos y cuartetos completos de vecinos recíprocos entre los tres más próximos globales. Primero se eligen cuartetos y luego tríos. Se prioriza la mayor similitud mínima dentro del conjunto y se desempata por índices. Cada plano se asigna a lo sumo una vez. La selección es voraz y no garantiza máxima cobertura. Las etiquetas nuevas comienzan después de la última de HDBSCAN. Toda la operación usa CLIP en sus dimensiones originales.
+
+## Importación secuencial y Atlas entre películas
+
+Desde la raíz del analizador se puede omitir el análisis histórico v1.
+
+```powershell
+uv run python -m src.ingest "D:\cine\ejemplo.mp4" --sequential --visual-only
+```
+
+Conserva el proxy y las etapas de audio, CLIP, mapas y catálogo. Para incluir
+diálogo, sustituir `--visual-only` por `--srt ruta.srt`. Tras AdaptiveDetector
+(umbral 3), una pasada secuencial genera métricas v2, muestras a 2 Hz y un JPEG
+en el fotograma central de cada intervalo [inicio, fin). La paleta de cinco
+colores se estima sobre ese JPEG reducido a 50 × 50 con K-means BGR, ordenado
+por frecuencia. No equivale a una paleta temporal de todo el plano. El tiempo
+visual sigue siendo el del fotograma elegido. Para asociar audio se usa la marca
+nominal de 500 ms con tolerancia de medio fotograma. Las muestras adicionales
+para planos cortos quedan sin audio asociado.
+
+### Regenerar el Atlas
+
+```powershell
+uv run python -m src.atlas mulholland_drive=md_clip_h vertigo_analysis=vertigo/clip the_shining_analysis=the_shining/clip eyes_wide_shut_analysis=eyes_wide_shut/clip the_grand_budapest_hotel_analysis=the_grand_budapest_hotel/clip --k 18
+```
+
+Cada argumento vincula el nombre en `data/processed` sin `_v2.parquet` con
+la carpeta bajo `data/representations` que contiene `embeddings.parquet`.
+Al sumar otra obra, repetir el comando completo agregando `ejemplo_analysis=ejemplo/clip`.
+El proceso verifica SHA del modelo y de cada imagen, correspondencia de planos
+y norma unitaria. Usar el mismo preprocesamiento CLIP para todas las obras.
+
+La salida reemplaza `data/processed/atlas.json`. En cada fila, film indexa
+films, shot identifica el plano dentro de esa película y time es su inicio en
+segundos. hits contiene pares [índice de fila, coseno] con hasta tres vecinos
+por cada otra obra. Se buscan en el espacio original y sin restringir el grupo.
+K-means (semilla 42, 10 inicios, igual peso total por película) genera dos
+particiones independientes. group y distance usan los vectores originales.
+relative y residual usan vectores centrados por película y sin renormalizar.
+Las distancias euclídeas al centro ordenan las miniaturas. Los números de grupo
+son locales a cada partición y pueden cambiar al regenerar el Atlas. Solo se
+comparan imágenes, sin audio, texto ni información de orden temporal.
