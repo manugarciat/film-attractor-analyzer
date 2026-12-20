@@ -595,3 +595,18 @@ md_jepa y md_gemma2 en el mismo orden de planos que el perfil.
   impar del cociclo de Ripser sobre F2. Es una elección entre varias posibles
   y puede combinar clases. La proyección 3D sólo sirve para visualizar.
   Los 48 puntos se comparan en 1024 dimensiones sin embedding de retardo.
+
+### Escalas y matrices completas de Mulholland Drive
+
+El mismo comando de publicación de src.explore escribe seis archivos
+.<modalidad>.similarity.bin junto a la matriz CLIP. Usan la cabecera
+de neighbors y cosenos float32 de todos los pares de planos. El campo
+sha256 de esas seis cabeceras identifica los bytes de los vectores.
+
+El archivo .scales.json agrega ventanas de 24 y 96 planos con pasos de
+6 y 24 y una última ventana alineada al final. Global ejecuta Ripser
+una vez con todos los vectores de V-JEPA 2. Cada ventana registra el
+conteo H1 completo y hasta doce barras por persistencia decreciente con
+recorridos y PCA para visualización. El perfil de 48 planos conserva
+su referencia aleatoria original. Los diagramas se calculan por separado
+y el procedimiento no establece correspondencias entre clases.
