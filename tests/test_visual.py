@@ -38,3 +38,25 @@ def test_signal_export(tmp_path):
     pl.DataFrame([dict(meta, shot_number=0, start_time=.5, end_time=1.)]).write_parquet(m)
     with pytest.raises(ValueError, match="timing"):
         publish(s, m)
+
+
+def test_sequence_ntsc_audio_grid(tmp_path):
+    from src.sequence import analyze
+    from src.publish_signals import publish
+    video = tmp_path / "sample.avi"
+    writer = cv.VideoWriter(str(video), cv.VideoWriter_fourcc(*"MJPG"), 23.976, (64, 32))
+    assert writer.isOpened()
+    for i in range(24):
+        writer.write(np.full((32, 64, 3), i*10, np.uint8))
+    writer.release()
+    signals, film, audio = [tmp_path / (s+".parquet") for s in ("signals","film","audio")]
+    analyze(video, [(0, .2), (.2, 1.001)], signals, film)
+    shots = pl.read_parquet(film)
+    assert all(len(colors) == 5 for colors in shots["color_palette"])
+    assert cv.imread(shots["keyframe_path"][0]).mean() == pytest.approx(20, abs=2)
+    pl.DataFrame(dict(time_us=[0,500000], audio_rms=[.1,.2], method="audio-v1",
+                      video_sha256=shots["video_sha256"][0], audio_peak=1., audio_dbfs=0.,
+                      centroid_hz=100., spectral_flux=0.)).write_parquet(audio)
+    result = pl.read_json(publish(signals, film, audio))
+    assert result["audio_rms"].to_list() == [.1, None, .2]
+    assert result["time_us"][-1] == pytest.approx(500500, abs=2)

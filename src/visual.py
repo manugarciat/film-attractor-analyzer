@@ -39,7 +39,7 @@ def describe(image, gray, previous):
                 avg_motion=motion)
 
 
-def extract(video, cuts, hz=2, width=160):
+def extract(video, cuts, hz=2, width=160, keyframes=None):
     cap = cv.VideoCapture(str(video))
     try:
         fps = cap.get(cv.CAP_PROP_FPS)
@@ -59,6 +59,9 @@ def extract(video, cuts, hz=2, width=160):
         for a, b in zip(start, end):
             if not any(i in grid for i in range(a+1, b)):
                 targets.add(int(b-1))
+        if keyframes is not None:
+            keyframes.mkdir(parents=True, exist_ok=True)
+        middle = (start+end)//2
         rows = []
         prev = None
         shot = 0
@@ -67,11 +70,16 @@ def extract(video, cuts, hz=2, width=160):
                 raise IOError(f"Missing frame {i}")
             if i == end[shot]:
                 shot += 1
-            if i not in targets and i+1 not in targets:
+            save = keyframes is not None and i == middle[shot]
+            if not save and i not in targets and i+1 not in targets:
                 continue
             ok, frame = cap.retrieve()
             if not ok:
                 raise IOError(f"Decode failure at {i}")
+            if save:
+                path = keyframes / f"shot_{shot:04d}_frame_{i}.jpg"
+                if not cv.imwrite(str(path), frame):
+                    raise IOError(f"Cannot save {path}")
             small = cv.resize(frame, (width, height), interpolation=cv.INTER_AREA)
             gray = cv.cvtColor(small, cv.COLOR_BGR2GRAY)
             if i in targets:

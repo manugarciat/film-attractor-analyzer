@@ -29,7 +29,7 @@ def load_subtitles(path):
         return raw.decode("cp1252")
 
 
-def import_film(video, name, srt, visual_only, comfy, native):
+def import_film(video, name, srt, visual_only, comfy, native, sequential=False):
     title = name or video.stem
     key = slug(title)
     video = video.resolve(strict=True)
@@ -53,6 +53,8 @@ def import_film(video, name, srt, visual_only, comfy, native):
     weights = comfy / "ComfyUI/models/clip_vision/clip_vision_h.safetensors"
     config = dict(video=str(video), video_hash=digest(video), title=title,
                   srt_hash=digest(srt) if srt else None, native=native, comfy=str(comfy))
+    if sequential:
+        config["sequential"] = True
     status = job / "import.json"
     if status.exists():
         if json.loads(status.read_text()) != config:
@@ -93,15 +95,25 @@ def import_film(video, name, srt, visual_only, comfy, native):
               "-fps_mode","cfr","-pix_fmt","yuv420p","-c:v","libx264","-c:a","aac","-ac","2","-af","aresample=async=1:first_pts=0",
               "-movflags","+faststart",work)
         work.rename(proxy)
-    stage("cuts",[cuts],py,"src/main.py","--video",proxy.name,"--save-keyframes")
-    if not (job / "visual.ok").exists():
-        from src.visual import extract, aggregate
-        print(">>> visual", flush=True)
-        base = pl.read_parquet(cuts)
-        samples = extract(proxy,base,hz=2,width=160)
-        samples.write_parquet(signals)
-        aggregate(samples,base).write_parquet(film)
-        (job / "visual.ok").touch()
+    if sequential:
+        if not ((job / "visual.ok").exists() and film.exists() and signals.exists()):
+            from src.detectors.rhythm_detector import detect_shots
+            from src.sequence import analyze
+            intervals = detect_shots(str(proxy))
+            if not intervals:
+                raise ValueError("Cut detection failed")
+            analyze(proxy, intervals, signals, film)
+            (job / "visual.ok").touch()
+    else:
+        stage("cuts",[cuts],py,"src/main.py","--video",proxy.name,"--save-keyframes")
+        if not (job / "visual.ok").exists():
+            from src.visual import extract, aggregate
+            print(">>> visual", flush=True)
+            base = pl.read_parquet(cuts)
+            samples = extract(proxy,base,hz=2,width=160)
+            samples.write_parquet(signals)
+            aggregate(samples,base).write_parquet(film)
+            (job / "visual.ok").touch()
     sound = subprocess.check_output(["ffprobe","-v","error","-select_streams","a:0",
                                     "-show_entries","stream=index","-of","csv=p=0",str(proxy)]).strip()
     if sound:
@@ -130,9 +142,9 @@ def import_film(video, name, srt, visual_only, comfy, native):
     else:
         print("Fewer than 11 shots. Skipping maps.")
     if not (job/"catalog.ok").exists():
-        for source in [cuts,film]+([track] if srt else []):
+        for source in ([film] if sequential else [cuts,film])+([track] if srt else []):
             register(root,key,title,key+"_analysis",proxy.relative_to(root),source.relative_to(root),
-                     language="es" if source == track else None, revision="import-v1")
+                     language="es" if source == track else None, revision="sequence-v1" if sequential else "import-v1")
         rebuild(root)
         (job/"catalog.ok").touch()
     print("Frames:",film.name,"| MP4:",proxy.resolve())
@@ -144,6 +156,7 @@ if __name__ == "__main__":
     cli.add_argument("--name")
     cli.add_argument("--srt",type=Path)
     cli.add_argument("--visual-only",action="store_true")
+    cli.add_argument("--sequential", action="store_true", help="Extract v2 and keyframes without legacy v1")
     cli.add_argument("--native",action="store_true")
     cli.add_argument("--comfy",type=Path,default=Path("D:/ComfyUI_windows_portable"))
     import_film(**vars(cli.parse_args()))

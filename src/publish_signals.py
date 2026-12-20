@@ -28,9 +28,18 @@ def publish(signals, metrics, audio=None):
                 or track["method"].unique().to_list() != ["audio-v1"]
                 or samples["hz"][0] != 2 or not track["time_us"].is_sorted()):
             raise ValueError("Incompatible audio")
-        export = export.join(track.select("time_us", "audio_rms", "audio_peak",
-            "audio_dbfs", "centroid_hz", "spectral_flux"), on="time_us", how="left",
-            validate="m:1", maintain_order="left")
+        # The visual grid snaps to the nearest frame, e.g. at 24000/1001 fps.
+        # Only associate nominal grid points, never supplemental short-shot samples.
+        export = export.with_columns(
+            pl.when(pl.col("on_grid"))
+              .then(((pl.col("time_us") + 250000) // 500000) * 500000)
+              .alias("_audio_us"))
+        tolerance = 500000 / samples["fps"][0] + 1
+        if export.filter((pl.col("time_us") - pl.col("_audio_us")).abs() > tolerance).height:
+            raise ValueError("Visual sample outside nearest-frame tolerance")
+        export = export.join(track.select(pl.col("time_us").alias("_audio_us"), "audio_rms", "audio_peak",
+            "audio_dbfs", "centroid_hz", "spectral_flux"), on="_audio_us", how="left",
+            validate="m:1", maintain_order="left").drop("_audio_us")
         if export.filter(pl.col("on_grid") & pl.col("audio_rms").is_null()).height:
             raise ValueError("Audio needs a matching 500 ms grid")
     export.write_json(out)
