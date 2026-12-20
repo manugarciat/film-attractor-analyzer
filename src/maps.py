@@ -1,5 +1,7 @@
 """Publish visual, dialogue and fused embedding maps and a time-normalized visual signature."""
 import argparse
+from itertools import combinations, permutations
+from src.native_inputs import inputs
 import json
 from pathlib import Path
 
@@ -71,7 +73,36 @@ def project(x, rows, model, k):
                 tsneRecall=recall(nonlinear), perplexity=perplexity)
 
 
-def publish(film, visual, dialogue, k):
+def recover_small_groups(rows):
+    """Keep HDBSCAN labels intact. Extend them with disjoint mutual top-3 cliques."""
+    near = {i: dict(r["hits"][:3]) for i,r in enumerate(rows) if r["density"] == -1}
+    candidates = []
+    for i, hits in near.items():
+        for n in (4, 3):
+            for others in combinations(sorted(j for j in hits if j in near and j > i), n-1):
+                members = (i, *others)
+                if all(b in near[a] for a,b in permutations(members, 2)):
+                    worst = min(near[a][b] for a,b in permutations(members, 2))
+                    candidates.append((-n, -worst, members))
+    label = 1 + max(r["density"] for r in rows)
+    for r in rows:
+        r["extended"] = r["density"]
+    for _, _, members in sorted(candidates):
+        if all(rows[i]["extended"] == -1 for i in members):
+            for i in members:
+                rows[i]["extended"] = label
+            label += 1
+
+
+def write_maps(film, duration, **views):
+    dest = film.with_suffix(".maps.json")
+    temp = dest.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(dict(**views, duration=float(duration)), allow_nan=False,
+                               separators=(",", ":")), encoding="utf8")
+    temp.replace(dest)
+
+
+def publish(film, visual, dialogue, k, native=None):
     shots = pl.read_parquet(film)
     frames = pl.read_parquet(visual / "embeddings.parquet")
     ids = shots["shot_number"].to_list()
@@ -88,6 +119,9 @@ def publish(film, visual, dialogue, k):
     image = project(x, rows, meta["model"], k)
     image["sha256"] = meta["sha256"]
     image["signature"] = signature(x, starts, ends).tolist()
+    recover_small_groups(rows)
+    if dialogue is None:
+        return write_maps(film, ends[-1], image=image)
     text_meta = json.loads((dialogue / "manifest.json").read_text())
     if digest(dialogue / "windows.json") != text_meta["inputs_sha256"]:
         raise ValueError("Changed subtitle windows")
@@ -116,17 +150,28 @@ def publish(film, visual, dialogue, k):
         labels = np.array([r["density"] for r in view["rows"]])
         print("HDBSCAN", labels.max()+1, "unassigned", (labels < 0).sum())
         print(view["model"], sum(view["variance"]), view["recall"], view["tsneRecall"], view["silhouette"])
-    dest = film.with_suffix(".maps.json")
-    temp = dest.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(dict(image=image, text=text, mixed=mixed, duration=float(ends[-1])),
-                               allow_nan=False, separators=(",", ":")), encoding="utf8")
-    temp.replace(dest)
+    views = dict(image=image, text=text, mixed=mixed)
+    if native:
+        info = json.loads((native / "manifest.json").read_text())
+        source = native / "inputs.json"
+        if (digest(source) != info["inputs_sha256"] or
+                json.loads(source.read_text(encoding="utf8")) != inputs(shots, windows)):
+            raise ValueError("Changed native inputs")
+        features = np.load(native / "vectors.npy")
+        pairs = [{key:w[key] for key in ("start","end","anchor","shot","cues","text")} for w in windows]
+        views["native"] = project(features, pairs, info["model"], k)
+        views["native"]["source"] = info
+        pl.DataFrame({key:[w[key] for w in windows] for key in ("start","end","shot")}).with_columns(
+            pl.Series("embedding", features)).write_parquet(native / "embeddings.parquet")
+    write_maps(film, ends[-1], **views)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ["film", "visual", "dialogue"]:
+    for arg in ["film", "visual"]:
         parser.add_argument(arg, type=Path)
+    parser.add_argument("dialogue", type=Path, nargs="?")
+    parser.add_argument("--native", type=Path)
     parser.add_argument("--k", type=int, default=8)
     with threadpool_limits(limits=4):
         publish(**vars(parser.parse_args()))

@@ -426,3 +426,35 @@ La publicación también calcula t-SNE 3D sobre los vectores unitarios con dista
 El comando src.maps publica además mixed en el mismo JSON. Usa únicamente las ventanas con texto. Para cada intervalo de 20 segundos calcula una suma de embeddings CLIP ponderada por segundos de intersección de cada plano con la ventana. Normaliza el resultado y lo concatena con el vector unitario de diálogo de Qwen. Divide ambos bloques por la raíz de dos. El coseno de los 2048 componentes equivale al promedio de ambos cosenos. scores guarda los dos valores, en orden imagen y diálogo, por índice de vecino global o local. source registra los hashes y el peso visual.
 
 La combinación es una referencia experimental con pesos fijos. Cada plano aporta una imagen representativa y el texto es el subtítulo en castellano. No incorpora sonido ni movimiento. Los vectores combinados se reconstruyen al publicar desde los dos artefactos originales. Las tres modalidades incluyen el campo density calculado mediante HDBSCAN en el espacio original con distancia euclídea, min_cluster_size=8 y min_samples=4. El valor -1 indica observaciones sin asignación. Los identificadores de grupo solo valen dentro de una corrida y modalidad.
+
+## Importación local de una película
+
+Desde la raíz del analizador, con FFmpeg y FFprobe en PATH y el entorno de uv sincronizado, ejecutar una de estas variantes por película.
+
+    uv run python -m src.ingest "D:\Cine\Obra.mkv"
+    uv run python -m src.ingest "D:\Cine\Obra.mkv" --visual-only
+    uv run python -m src.ingest "D:\Cine\Obra.mkv" --srt "D:\Cine\Obra.es.srt" --native
+
+La configuración inicial apunta a D:/ComfyUI_windows_portable. Cambiarla con --comfy. Se requieren el Python CUDA y CLIP Vision H descritos arriba. Con subtítulos se requiere además el GGUF de Qwen3 Embedding. El modo --native agrega el modelo Qwen3.5 descrito abajo. No se descargan pesos. Sin --srt se busca el mismo nombre con extensión .srt y luego .es.srt. Se asume castellano, sincronía desde cero y UTF-8 con alternativa CP1252. --visual-only omite texto y conserva audio.
+
+1. El identificador se deriva del nombre del archivo. Usar --name para asignar otro título en caso de colisión. Se conserva el original. FFmpeg prepara data/raw/<id>_analysis.mp4 en H.264, ancho máximo 640, FPS constante y AAC estéreo cuando hay sonido. No recorta bandas. Usa la primera pista de cada tipo.
+2. Se calculan cortes, JPG y medidas históricas, visual v2 a 2 Hz y ancho 160, audio cuando existe y series para Frames. Se publican <id>_analysis.parquet y <id>_analysis_v2.parquet en data/processed.
+3. Se generan CLIP, vecinos y matriz de similitud. Los mapas requieren 11 planos como mínimo. El procesamiento de texto y la fusión requieren 11 ventanas no vacías. Si faltan subtítulos o ventanas suficientes se conserva el mapa visual. El análisis topológico y los experimentos de montaje se ejecutan aparte.
+4. Se registran los dos Parquet de planos y el SRT, si existe, en data/runs y se reconstruye DuckDB. Los embeddings y mapas quedan como artefactos externos. Recargar Frames, elegir el Parquet v2 y abrir el MP4 generado para reproducir.
+
+Cada importación usa data/representations/<id> con import.json, marcadores .ok y subcarpetas por modelo. Repetir el comando con las mismas entradas reutiliza etapas terminadas. No ejecutar dos importaciones en paralelo sobre el mismo catálogo. Si una interrupción dejó archivos parciales en una etapa que exige archivos nuevos, revisar esa etapa antes de reintentar o usar otro nombre. Cambiar entradas o parámetros requiere un nombre nuevo.
+
+### Características nativas de Qwen3.5-2B
+
+El modo opcional --native requiere models/text_encoders/qwen3.5_2b_bf16.safetensors y comfy/text_encoders/qwen35_tokenizer dentro de ComfyUI, Python con Transformers 5, PyTorch CUDA BF16, Pillow, Accelerate y safetensors. También se puede agregar a corridas existentes con ventanas ya preparadas.
+
+    $n = 'data/representations/md_native'
+    uv run python -m src.native_inputs $film $text $n
+    & 'D:/ComfyUI_windows_portable/python_embeded/python.exe' src/native_worker.py $n 'D:/ComfyUI_windows_portable/ComfyUI'
+    uv run python -m src.maps $film data/representations/md_clip_h $text --native $n
+
+Cada entrada asocia las palabras de una ventana con el keyframe del plano que contiene el centro del primer subtítulo. Se procesa un RGB de 320 por 192 con 60 tokens visuales y el texto en un solo pase. El adaptador extrae el estado final de la última posición válida, resta la media de las ventanas de la película y normaliza. Guarda inputs.json, raw.npy, vectors.npy, manifest.json y embeddings.parquet. El mapa native es experimental. El modelo es generativo, la representación depende del prompt y el centrado depende de la película. Comparar rankings dentro de una corrida. El mapa mixed usa todos los planos solapados y dos encoders distintos.
+
+### Extensión de HDBSCAN visual
+
+El campo extended preserva las asignaciones density y agrega grupos entre los elementos con etiqueta -1. Solo admite tríos y cuartetos completos de vecinos recíprocos entre los tres más próximos globales. Primero se eligen cuartetos y luego tríos. Se prioriza la mayor similitud mínima dentro del conjunto y se desempata por índices. Cada plano se asigna a lo sumo una vez. La selección es voraz y no garantiza máxima cobertura. Las etiquetas nuevas comienzan después de la última de HDBSCAN. Toda la operación usa CLIP en sus dimensiones originales.
